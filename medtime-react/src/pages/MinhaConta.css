@@ -284,3 +284,208 @@
     flex: 1 1 auto;
   }
 }
+
+
+.minha-conta-zona-perigo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+  padding: 22px 24px;
+  background: #fffafa;
+  border: 1px solid #f0c7c4;
+  border-radius: 14px;
+}
+
+.minha-conta-zona-perigo-texto {
+  min-width: 0;
+}
+
+.minha-conta-zona-perigo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #b42318;
+}
+
+.minha-conta-zona-perigo-titulo h2 {
+  margin: 0;
+  color: #991b1b;
+  font-size: 16px;
+}
+
+.minha-conta-zona-perigo-texto h3 {
+  margin: 0 0 6px;
+  color: #17394d;
+  font-size: 15px;
+}
+
+.minha-conta-zona-perigo-texto p {
+  max-width: 620px;
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.minha-conta-botao-desativar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 10px 15px;
+  color: #b42318;
+  background: #fff;
+  border: 1px solid #e5aaa5;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.minha-conta-botao-desativar:hover:not(:disabled) {
+  background: #fff0ef;
+  border-color: #d58c85;
+}
+
+.minha-conta-botao-desativar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.minha-conta-botao-desativar:focus-visible,
+.minha-conta-modal button:focus-visible {
+  outline: 3px solid rgba(180, 35, 24, 0.2);
+  outline-offset: 3px;
+}
+
+.minha-conta-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(15, 23, 42, 0.52);
+}
+
+.minha-conta-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.24);
+}
+
+.minha-conta-modal-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 16px;
+  color: #b42318;
+  background: #fff0ef;
+  border-radius: 12px;
+}
+
+.minha-conta-modal h2 {
+  margin: 0 0 10px;
+  color: #17394d;
+  font-size: 20px;
+}
+
+.minha-conta-modal p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.minha-conta-modal .minha-conta-modal-aviso {
+  margin-top: 12px;
+  padding: 10px 12px;
+  color: #64748b;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.minha-conta-modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.minha-conta-modal-acoes button {
+  min-height: 40px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.minha-conta-modal-cancelar {
+  color: #334155;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+}
+
+.minha-conta-modal-cancelar:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.minha-conta-modal-confirmar {
+  color: #fff;
+  background: #b42318;
+  border: 1px solid #b42318;
+}
+
+.minha-conta-modal-confirmar:hover:not(:disabled) {
+  background: #941b13;
+  border-color: #941b13;
+}
+
+.minha-conta-modal-acoes button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .minha-conta-zona-perigo {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .minha-conta-botao-desativar {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .minha-conta-modal {
+    padding: 22px 18px;
+  }
+
+  .minha-conta-modal-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .minha-conta-modal-acoes button {
+    width: 100%;
+  }
+}
