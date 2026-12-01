@@ -1,33 +1,35 @@
-
 import {
+  Tablets,
   Pill,
+  PillBottle,
   Droplets,
+  Droplet,
   FlaskConical,
   FlaskRound,
-  Milk,
   Syringe,
-  Package,
-  Paintbrush,
+  Bandage,
   SprayCan
 } from 'lucide-react'
 
 const iconesDosagem = {
-  comprimido: Pill,
-  cápsula: Pill,
+  comprimido: Tablets,
+  capsula: Pill,
   gotas: Droplets,
-  solução: FlaskConical,
-  xarope: Milk,
-  suspensão: FlaskRound,
-  injeção: Syringe,
-  pomada: Package,
-  creme: Paintbrush,
+  solucao: FlaskConical,
+  xarope: PillBottle, // ou GlassWater / FlaskRound
+  suspensao: FlaskRound,
+  injecao: Syringe,
+  pomada: Bandage,
+  creme: Droplet,
   spray: SprayCan
 }
 
 export function obterIconeDosagem(tipoDosagem) {
   const tipo = String(tipoDosagem ?? '')
     .trim()
-    .toLocaleLowerCase('pt-BR')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
 
   return iconesDosagem[tipo] ?? Pill
 }

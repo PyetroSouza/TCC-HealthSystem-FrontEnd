@@ -369,9 +369,6 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
                     Sua conta ficará inativa e você será desconectado do MedTime.
                     Não será possível entrar novamente enquanto ela estiver desativada.
                   </p>
-                  <p className="minha-conta-modal-aviso">
-                    Seus dados não serão apagados do banco de dados.
-                  </p>
 
                   <div className="minha-conta-modal-acoes">
                     <button
