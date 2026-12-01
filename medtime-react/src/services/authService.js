@@ -241,26 +241,43 @@ export async function entrarComGoogleAPI(tokenGoogle) {
 }
 
 export async function atualizarPerfilAPI(id, token, dados) {
-  const resposta = await fetch(`${API_URL}/usuario/${id}`, {
-    method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`
-    },
-    body: JSON.stringify({
-      usuario: dados
-    })
-  })
-
-  const resultado = await resposta.json().catch(() => null)
-
-  if (!resposta.ok || resultado?.status === false) {
-    throw new Error(resultado?.message || 'Erro ao atualizar perfil.')
+  if (!id || !token) {
+    throw new Error('Sessão não autenticada. Entre novamente para editar seu perfil.')
   }
 
-  return resultado
+  return requisicaoAutenticacao(
+    `${API_URL}/usuario/${id}`,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        usuario: dados
+      })
+    },
+    'Não foi possível atualizar seu perfil.'
+  )
 }
 
+
+export async function desativarContaAPI(id, token) {
+  if (!id || !token) {
+    throw new Error('Sessão não autenticada. Entre novamente para continuar.')
+  }
+
+  return requisicaoAutenticacao(
+    `${API_URL}/usuario/${id}/desativar`,
+    {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    },
+    'Não foi possível desativar sua conta.'
+  )
+}
 
 export async function cadastrarUsuarioGoogleAPI(dados) {
   let resposta
