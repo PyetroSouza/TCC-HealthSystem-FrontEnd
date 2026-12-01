@@ -3,14 +3,10 @@ import { MotionConfig, motion } from 'motion/react'
 import { toast } from 'sonner'
 import { useAuth } from '../hooks/useAuth.js'
 import { atualizarPerfilAPI } from '../services/authService.js'
-import { ArrowLeft, UserRound, Mail, Phone, CalendarDays, ShieldCheck, IdCard, LogOut } from 'lucide-react'
+import { ArrowLeft, UserRound, Mail, Phone, CalendarDays, ShieldCheck, IdCard, LogOut, Pencil, Save, X } from 'lucide-react'
 import { gerarIniciais } from '../utils/gerarIniciais.js'
 import { formatarTelefone } from '../utils/formatarTelefone.js'
 import './MinhaConta.css'
-
-// Edição desativada enquanto o PUT /usuario/:id não estiver pronto no back.
-// Quando o back liberar, basta trocar para true.
-const EDICAO_HABILITADA = false
 
 function MinhaConta({ usuario, aoVoltar, aoSair }) {
   const nome = usuario?.nome || 'Usuário'
@@ -39,33 +35,52 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
     formatarTelefone(usuario?.telefone ?? '')
   )
 
+  function iniciarEdicao() {
+    setNomeEditado(usuario?.nome ?? '')
+    setTelefoneEditado(formatarTelefone(usuario?.telefone ?? ''))
+    setEditando(true)
+  }
+
+  function cancelarEdicao() {
+    setNomeEditado(usuario?.nome ?? '')
+    setTelefoneEditado(formatarTelefone(usuario?.telefone ?? ''))
+    setEditando(false)
+  }
+
   async function salvarPerfil() {
     const nome = nomeEditado.trim()
     const telefone = telefoneEditado.replace(/\D/g, '')
 
-    if (nome.length < 2) {
-      toast.error('Informe um nome válido.')
+    if (nome.length < 2 || nome.length > 80) {
+      toast.error('O nome deve ter entre 2 e 80 caracteres.')
       return
     }
 
-    if (telefone.length < 10 || telefone.length > 11) {
+    if (telefone.length > 0 && (telefone.length < 10 || telefone.length > 11)) {
       toast.error('Informe um telefone com DDD (10 ou 11 dígitos).')
       return
+    }
+
+    if (!usuario?.id || !usuario?.jwt) {
+      toast.error('Sua sessão não está válida. Entre novamente para continuar.')
+      return
+    }
+
+    const dadosAtualizados = {
+      nome,
+      telefone: telefone || null
     }
 
     setSalvando(true)
 
     try {
-      await atualizarPerfilAPI(usuario.id, usuario.jwt, {
-        nome,
-        telefone
-      })
+      await atualizarPerfilAPI(usuario.id, usuario.jwt, dadosAtualizados)
 
-      atualizarUsuario({ nome, telefone })
+      atualizarUsuario(dadosAtualizados)
       setEditando(false)
-      toast.success('Perfil atualizado!')
+      toast.success('Perfil atualizado com sucesso!')
     } catch (erro) {
-      toast.error(erro.message)
+      toast.error(erro.message || 'Não foi possível atualizar seu perfil.')
     } finally {
       setSalvando(false)
     }
@@ -106,53 +121,57 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
             </button>
           </div>
 
-          {EDICAO_HABILITADA && (
-            <div className="minha-conta-acoes">
-              {!editando ? (
+          <div className="minha-conta-acoes">
+            {!editando ? (
+              <button
+                type="button"
+                className="minha-conta-botao minha-conta-botao-primario"
+                onClick={iniciarEdicao}
+              >
+                <Pencil size={16} aria-hidden="true" />
+                Editar perfil
+              </button>
+            ) : (
+              <>
                 <button
                   type="button"
-                  onClick={() => setEditando(true)}
+                  className="minha-conta-botao minha-conta-botao-secundario"
+                  onClick={cancelarEdicao}
+                  disabled={salvando}
                 >
-                  Editar perfil
+                  <X size={16} aria-hidden="true" />
+                  Cancelar
                 </button>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNomeEditado(usuario?.nome ?? '')
-                      setTelefoneEditado(formatarTelefone(usuario?.telefone ?? ''))
-                      setEditando(false)
-                    }}
-                    disabled={salvando}
-                  >
-                    Cancelar
-                  </button>
 
-                  <button
-                    type="button"
-                    onClick={salvarPerfil}
-                    disabled={salvando}
-                  >
-                    {salvando ? 'Salvando...' : 'Salvar alterações'}
-                  </button>
-                </>
-              )}
-            </div>
-          )}
+                <button
+                  type="button"
+                  className="minha-conta-botao minha-conta-botao-primario"
+                  onClick={salvarPerfil}
+                  disabled={salvando}
+                >
+                  <Save size={16} aria-hidden="true" />
+                  {salvando ? 'Salvando...' : 'Salvar alterações'}
+                </button>
+              </>
+            )}
+          </div>
 
           <motion.div className="minha-conta-grid" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}>
             {editando ? (
               <label className="minha-conta-campo">
-                <UserRound size={20} />
-                <span>Nome completo</span>
-                <input
-                  type="text"
-                  value={nomeEditado}
-                  onChange={(e) => setNomeEditado(e.target.value)}
-                  maxLength={100}
-                  disabled={salvando}
-                />
+                <UserRound size={20} aria-hidden="true" />
+                <div>
+                  <span>Nome completo</span>
+                  <input
+                    type="text"
+                    value={nomeEditado}
+                    onChange={(e) => setNomeEditado(e.target.value)}
+                    maxLength={80}
+                    minLength={2}
+                    autoComplete="name"
+                    disabled={salvando}
+                  />
+                </div>
               </label>
             ) : (
               <Campo icon={UserRound} titulo="Nome completo" valor={nome} />
@@ -160,16 +179,19 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
             <Campo icon={Mail} titulo="E-mail" valor={email} />
             {editando ? (
               <label className="minha-conta-campo">
-                <Phone size={20} />
-                <span>Telefone</span>
-                <input
-                  type="tel"
-                  value={telefoneEditado}
-                  onChange={(e) => setTelefoneEditado(formatarTelefone(e.target.value))}
-                  placeholder="(11) 91234-5678"
-                  inputMode="tel"
-                  disabled={salvando}
-                />
+                <Phone size={20} aria-hidden="true" />
+                <div>
+                  <span>Telefone</span>
+                  <input
+                    type="tel"
+                    value={telefoneEditado}
+                    onChange={(e) => setTelefoneEditado(formatarTelefone(e.target.value))}
+                    placeholder="(11) 91234-5678"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    disabled={salvando}
+                  />
+                </div>
               </label>
             ) : (
               <Campo icon={Phone} titulo="Telefone" valor={telefone} />
