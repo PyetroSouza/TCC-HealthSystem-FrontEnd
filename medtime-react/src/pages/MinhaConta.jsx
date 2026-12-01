@@ -8,6 +8,27 @@ import { gerarIniciais } from '../utils/gerarIniciais.js'
 import { formatarTelefone } from '../utils/formatarTelefone.js'
 import './MinhaConta.css'
 
+function formatarCpf(valor = '') {
+  const numeros = String(valor).replace(/\D/g, '').slice(0, 11)
+
+  if (numeros.length <= 3) return numeros
+  if (numeros.length <= 6) return `${numeros.slice(0, 3)}.${numeros.slice(3)}`
+  if (numeros.length <= 9) return `${numeros.slice(0, 3)}.${numeros.slice(3, 6)}.${numeros.slice(6)}`
+
+  return `${numeros.slice(0, 3)}.${numeros.slice(3, 6)}.${numeros.slice(6, 9)}-${numeros.slice(9)}`
+}
+
+function normalizarDataInput(valor) {
+  if (!valor) return ''
+  return String(valor).slice(0, 10)
+}
+
+function obterDataHojeInput() {
+  const hoje = new Date()
+  const deslocamento = hoje.getTimezoneOffset() * 60_000
+  return new Date(hoje.getTime() - deslocamento).toISOString().slice(0, 10)
+}
+
 function MinhaConta({ usuario, aoVoltar, aoSair }) {
   const nome = usuario?.nome || 'Usuário'
   const email = usuario?.email || 'Não informado'
@@ -34,22 +55,35 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
   const [telefoneEditado, setTelefoneEditado] = useState(
     formatarTelefone(usuario?.telefone ?? '')
   )
+  const [cpfEditado, setCpfEditado] = useState(
+    formatarCpf(usuario?.cpf ?? '')
+  )
+  const [nascimentoEditado, setNascimentoEditado] = useState(
+    normalizarDataInput(usuario?.data_nascimento)
+  )
+  const dataHoje = obterDataHojeInput()
 
   function iniciarEdicao() {
     setNomeEditado(usuario?.nome ?? '')
     setTelefoneEditado(formatarTelefone(usuario?.telefone ?? ''))
+    setCpfEditado(formatarCpf(usuario?.cpf ?? ''))
+    setNascimentoEditado(normalizarDataInput(usuario?.data_nascimento))
     setEditando(true)
   }
 
   function cancelarEdicao() {
     setNomeEditado(usuario?.nome ?? '')
     setTelefoneEditado(formatarTelefone(usuario?.telefone ?? ''))
+    setCpfEditado(formatarCpf(usuario?.cpf ?? ''))
+    setNascimentoEditado(normalizarDataInput(usuario?.data_nascimento))
     setEditando(false)
   }
 
   async function salvarPerfil() {
     const nome = nomeEditado.trim()
     const telefone = telefoneEditado.replace(/\D/g, '')
+    const cpf = cpfEditado.replace(/\D/g, '')
+    const dataNascimento = nascimentoEditado.trim()
 
     if (nome.length < 2 || nome.length > 80) {
       toast.error('O nome deve ter entre 2 e 80 caracteres.')
@@ -61,6 +95,16 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
       return
     }
 
+    if (cpf.length > 0 && cpf.length !== 11) {
+      toast.error('Informe um CPF com 11 dígitos ou deixe o campo vazio.')
+      return
+    }
+
+    if (!dataNascimento || dataNascimento > dataHoje) {
+      toast.error('Informe uma data de nascimento válida.')
+      return
+    }
+
     if (!usuario?.id || !usuario?.jwt) {
       toast.error('Sua sessão não está válida. Entre novamente para continuar.')
       return
@@ -68,7 +112,9 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
 
     const dadosAtualizados = {
       nome,
-      telefone: telefone || null
+      telefone: telefone || null,
+      cpf: cpf || null,
+      data_nascimento: dataNascimento
     }
 
     setSalvando(true)
@@ -115,45 +161,50 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
         <motion.div className="minha-conta-conteudo" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.14 }}>
           <div className="minha-conta-cabecalho-acoes">
             <h2>Informações pessoais</h2>
-            <button type="button" className="minha-conta-sair" onClick={aoSair}>
-              <LogOut size={17} />
-              Sair da conta
-            </button>
-          </div>
 
-          <div className="minha-conta-acoes">
-            {!editando ? (
-              <button
-                type="button"
-                className="minha-conta-botao minha-conta-botao-primario"
-                onClick={iniciarEdicao}
-              >
-                <Pencil size={16} aria-hidden="true" />
-                Editar perfil
-              </button>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className="minha-conta-botao minha-conta-botao-secundario"
-                  onClick={cancelarEdicao}
-                  disabled={salvando}
-                >
-                  <X size={16} aria-hidden="true" />
-                  Cancelar
-                </button>
-
+            <div className="minha-conta-acoes">
+              {!editando ? (
                 <button
                   type="button"
                   className="minha-conta-botao minha-conta-botao-primario"
-                  onClick={salvarPerfil}
-                  disabled={salvando}
+                  onClick={iniciarEdicao}
                 >
-                  <Save size={16} aria-hidden="true" />
-                  {salvando ? 'Salvando...' : 'Salvar alterações'}
+                  <Pencil size={16} aria-hidden="true" />
+                  Editar perfil
                 </button>
-              </>
-            )}
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="minha-conta-botao minha-conta-botao-secundario"
+                    onClick={cancelarEdicao}
+                    disabled={salvando}
+                  >
+                    <X size={16} aria-hidden="true" />
+                    Cancelar
+                  </button>
+
+                  <button
+                    type="button"
+                    className="minha-conta-botao minha-conta-botao-primario"
+                    onClick={salvarPerfil}
+                    disabled={salvando}
+                  >
+                    <Save size={16} aria-hidden="true" />
+                    {salvando ? 'Salvando...' : 'Salvar alterações'}
+                  </button>
+                </>
+              )}
+
+              <button
+                type="button"
+                className="minha-conta-sair"
+                onClick={aoSair}
+              >
+                <LogOut size={17} aria-hidden="true" />
+                Sair da conta
+              </button>
+            </div>
           </div>
 
           <motion.div className="minha-conta-grid" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}>
@@ -196,8 +247,44 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
             ) : (
               <Campo icon={Phone} titulo="Telefone" valor={telefone} />
             )}
-            <Campo icon={CalendarDays} titulo="Nascimento" valor={nascimento} />
-            <Campo icon={IdCard} titulo="CPF" valor={cpfMascarado} />
+            {editando ? (
+              <label className="minha-conta-campo">
+                <CalendarDays size={20} aria-hidden="true" />
+                <div>
+                  <span>Data de nascimento</span>
+                  <input
+                    type="date"
+                    value={nascimentoEditado}
+                    onChange={(e) => setNascimentoEditado(e.target.value)}
+                    max={dataHoje}
+                    autoComplete="bday"
+                    disabled={salvando}
+                  />
+                </div>
+              </label>
+            ) : (
+              <Campo icon={CalendarDays} titulo="Nascimento" valor={nascimento} />
+            )}
+            {editando ? (
+              <label className="minha-conta-campo">
+                <IdCard size={20} aria-hidden="true" />
+                <div>
+                  <span>CPF</span>
+                  <input
+                    type="text"
+                    value={cpfEditado}
+                    onChange={(e) => setCpfEditado(formatarCpf(e.target.value))}
+                    placeholder="000.000.000-00"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    maxLength={14}
+                    disabled={salvando}
+                  />
+                </div>
+              </label>
+            ) : (
+              <Campo icon={IdCard} titulo="CPF" valor={cpfMascarado} />
+            )}
             <Campo
               icon={ShieldCheck}
               titulo="Verificação de e-mail"
