@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { MotionConfig, motion } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { toast } from 'sonner'
 import { useAuth } from '../hooks/useAuth.js'
-import { atualizarPerfilAPI } from '../services/authService.js'
-import { ArrowLeft, UserRound, Mail, Phone, CalendarDays, ShieldCheck, IdCard, LogOut, Pencil, Save, X } from 'lucide-react'
+import { atualizarPerfilAPI, desativarContaAPI } from '../services/authService.js'
+import { ArrowLeft, UserRound, Mail, Phone, CalendarDays, ShieldCheck, IdCard, LogOut, Pencil, Save, X, AlertTriangle, UserX } from 'lucide-react'
 import { gerarIniciais } from '../utils/gerarIniciais.js'
 import { formatarTelefone } from '../utils/formatarTelefone.js'
 import './MinhaConta.css'
@@ -51,6 +51,8 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
 
   const [editando, setEditando] = useState(false)
   const [salvando, setSalvando] = useState(false)
+  const [confirmarDesativacao, setConfirmarDesativacao] = useState(false)
+  const [desativando, setDesativando] = useState(false)
   const [nomeEditado, setNomeEditado] = useState(usuario?.nome ?? '')
   const [telefoneEditado, setTelefoneEditado] = useState(
     formatarTelefone(usuario?.telefone ?? '')
@@ -77,6 +79,28 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
     setCpfEditado(formatarCpf(usuario?.cpf ?? ''))
     setNascimentoEditado(normalizarDataInput(usuario?.data_nascimento))
     setEditando(false)
+  }
+
+  async function confirmarDesativarConta() {
+    if (desativando) return
+
+    if (!usuario?.id || !usuario?.jwt) {
+      toast.error('Sua sessão não está válida. Entre novamente para continuar.')
+      return
+    }
+
+    setDesativando(true)
+
+    try {
+      await desativarContaAPI(usuario.id, usuario.jwt)
+      toast.success('Sua conta foi desativada.')
+      setConfirmarDesativacao(false)
+      aoSair()
+    } catch (erro) {
+      toast.error(erro.message || 'Não foi possível desativar sua conta.')
+    } finally {
+      setDesativando(false)
+    }
   }
 
   async function salvarPerfil() {
@@ -291,6 +315,86 @@ function MinhaConta({ usuario, aoVoltar, aoSair }) {
               valor={usuario?.email_verificado ? 'Verificado' : 'Não verificado'}
             />
           </motion.div>
+
+          <section className="minha-conta-zona-perigo" aria-labelledby="titulo-zona-perigo">
+            <div className="minha-conta-zona-perigo-texto">
+              <div className="minha-conta-zona-perigo-titulo">
+                <AlertTriangle size={19} aria-hidden="true" />
+                <h2 id="titulo-zona-perigo">Zona de perigo</h2>
+              </div>
+              <h3>Desativar conta</h3>
+              <p>
+                Sua conta ficará inativa e você perderá o acesso ao MedTime.
+                Seus dados permanecerão armazenados no sistema.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className="minha-conta-botao-desativar"
+              onClick={() => setConfirmarDesativacao(true)}
+              disabled={editando || desativando}
+            >
+              <UserX size={17} aria-hidden="true" />
+              Desativar minha conta
+            </button>
+          </section>
+
+          <AnimatePresence>
+            {confirmarDesativacao && (
+              <motion.div
+                className="minha-conta-modal-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+              >
+                <motion.div
+                  className="minha-conta-modal"
+                  initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                  role="alertdialog"
+                  aria-modal="true"
+                  aria-labelledby="titulo-confirmar-desativacao"
+                  aria-describedby="descricao-confirmar-desativacao"
+                >
+                  <div className="minha-conta-modal-icone">
+                    <AlertTriangle size={24} aria-hidden="true" />
+                  </div>
+
+                  <h2 id="titulo-confirmar-desativacao">Desativar sua conta?</h2>
+                  <p id="descricao-confirmar-desativacao">
+                    Sua conta ficará inativa e você será desconectado do MedTime.
+                    Não será possível entrar novamente enquanto ela estiver desativada.
+                  </p>
+                  <p className="minha-conta-modal-aviso">
+                    Seus dados não serão apagados do banco de dados.
+                  </p>
+
+                  <div className="minha-conta-modal-acoes">
+                    <button
+                      type="button"
+                      className="minha-conta-modal-cancelar"
+                      onClick={() => setConfirmarDesativacao(false)}
+                      disabled={desativando}
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      className="minha-conta-modal-confirmar"
+                      onClick={confirmarDesativarConta}
+                      disabled={desativando}
+                    >
+                      {desativando ? 'Desativando...' : 'Desativar conta'}
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </motion.div>
     </motion.section>
