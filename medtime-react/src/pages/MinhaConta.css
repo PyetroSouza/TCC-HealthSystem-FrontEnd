@@ -188,10 +188,11 @@
 
 .minha-conta-acoes {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 10px;
-  margin: -6px 0 20px;
+  margin: 0;
 }
 
 .minha-conta-botao {
@@ -268,12 +269,18 @@
 }
 
 @media (max-width: 520px) {
-  .minha-conta-acoes {
-    flex-direction: column-reverse;
-    align-items: stretch;
+  .minha-conta-cabecalho-acoes {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .minha-conta-botao {
+  .minha-conta-acoes {
     width: 100%;
+    justify-content: flex-start;
+  }
+
+  .minha-conta-botao,
+  .minha-conta-sair {
+    flex: 1 1 auto;
   }
 }
