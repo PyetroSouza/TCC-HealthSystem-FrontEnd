@@ -262,6 +262,23 @@ export async function atualizarPerfilAPI(id, token, dados) {
 }
 
 
+export async function desativarContaAPI(id, token) {
+  if (!id || !token) {
+    throw new Error('Sessão não autenticada. Entre novamente para continuar.')
+  }
+
+  return requisicaoAutenticacao(
+    `${API_URL}/usuario/${id}/desativar`,
+    {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    },
+    'Não foi possível desativar sua conta.'
+  )
+}
+
 export async function cadastrarUsuarioGoogleAPI(dados) {
   let resposta
 
