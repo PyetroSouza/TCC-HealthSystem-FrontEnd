@@ -763,3 +763,116 @@
         margin-top: 28px;
     }
 }
+
+/* Reativação de conta desativada */
+.login-reativacao {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 22px;
+    padding: 18px;
+    background: #FFF8E8;
+    border: 1px solid #F1D59B;
+    border-radius: 12px;
+    color: #5F4618;
+}
+
+.login-reativacao-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #FCECC8;
+    color: #8A5A0A;
+}
+
+.login-reativacao-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.login-reativacao-conteudo h3 {
+    margin: 0 0 6px;
+    color: #4B3712;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.login-reativacao-conteudo p {
+    margin: 0;
+    color: #725A2D;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.login-reativacao-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.login-reativacao-confirmar,
+.login-reativacao-cancelar {
+    min-height: 40px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.login-reativacao-confirmar {
+    color: #FFFFFF;
+    background: #007A40;
+    border: 1px solid #007A40;
+}
+
+.login-reativacao-confirmar:not(:disabled):hover {
+    background: #006B38;
+}
+
+.login-reativacao-cancelar {
+    color: #5F4618;
+    background: transparent;
+    border: 1px solid #D9C28F;
+}
+
+.login-reativacao-cancelar:not(:disabled):hover {
+    background: #FCECC8;
+}
+
+.login-reativacao-confirmar:disabled,
+.login-reativacao-cancelar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.login-reativacao-confirmar:focus-visible,
+.login-reativacao-cancelar:focus-visible {
+    outline: 3px solid #1D6FA4;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .login-reativacao {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .login-reativacao-acoes {
+        align-items: stretch;
+    }
+
+    .login-reativacao-confirmar,
+    .login-reativacao-cancelar {
+        flex: 1;
+    }
+}
