@@ -66,6 +66,7 @@ function Login({
   })
 
   async function realizarLogin(dados) {
+    if (reativandoConta) return
     setReativacaoPendente(null)
 
     try {
@@ -86,6 +87,7 @@ function Login({
   }
 
   async function realizarLoginGoogle(respostaGoogle) {
+    if (reativandoConta) return
     setReativacaoPendente(null)
 
     try {
@@ -187,7 +189,9 @@ function Login({
                     autoComplete="username"
                     aria-invalid={!!errors.email}
                     aria-describedby={errors.email ? 'erro-login-email' : undefined}
-                    {...register('email')}
+                    {...register('email', {
+                      onChange: () => setReativacaoPendente(null)
+                    })}
                   />
                 </div>
 
@@ -217,7 +221,9 @@ function Login({
                     autoComplete="current-password"
                     aria-invalid={!!errors.senha}
                     aria-describedby={errors.senha ? 'erro-login-senha' : undefined}
-                    {...register('senha')}
+                    {...register('senha', {
+                      onChange: () => setReativacaoPendente(null)
+                    })}
                   />
 
                   <button
@@ -261,7 +267,7 @@ function Login({
                 transition={{ duration: 0.15 }}
                 className="login-botao-entrar"
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || reativandoConta}
               >
                 {isSubmitting ? 'Verificando...' : 'Entrar'}
               </motion.button>
@@ -270,8 +276,9 @@ function Login({
             {reativacaoPendente && (
               <motion.section
                 className="login-reativacao"
-                role="alert"
+                role="status"
                 aria-live="polite"
+                aria-labelledby="login-reativacao-titulo"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
@@ -281,7 +288,7 @@ function Login({
                 </div>
 
                 <div className="login-reativacao-conteudo">
-                  <h3>Esta conta está desativada</h3>
+                  <h3 id="login-reativacao-titulo">Esta conta está desativada</h3>
                   <p>
                     {reativacaoPendente.tipo === 'google'
                       ? 'A conta vinculada ao Google está desativada.'
