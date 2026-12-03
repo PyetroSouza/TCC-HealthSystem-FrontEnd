@@ -121,8 +121,16 @@ export async function entrarUsuarioAPI(dados) {
         throw new Error('E-mail ou senha inválidos.')
       }
   
+      if (resposta.status === 403 && resultado?.conta_desativada) {
+        const erro = new Error('Esta conta está desativada.')
+        erro.code = 'CONTA_DESATIVADA'
+        throw erro
+      }
+
       if (resposta.status === 403) {
-        throw new Error('Sua conta está inativa ou sem acesso autorizado.')
+        throw new Error(
+          resultado?.message || 'Sua conta não possui acesso autorizado.'
+        )
       }
   
       throw new Error(
@@ -137,6 +145,33 @@ export async function entrarUsuarioAPI(dados) {
     return resultado
   }
   
+
+export async function reativarContaAPI(dados) {
+  if (!dados?.email || !dados?.senha) {
+    throw new Error('Informe seu e-mail e sua senha para reativar a conta.')
+  }
+
+  const usuario = await requisicaoAutenticacao(
+    `${API_URL}/usuario/reativar`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        email: dados.email.trim().toLowerCase(),
+        senha: dados.senha
+      })
+    },
+    'Não foi possível reativar sua conta.'
+  )
+
+  if (!usuario?.id || !usuario?.jwt) {
+    throw new Error('O servidor não retornou os dados necessários para iniciar sua sessão.')
+  }
+
+  return usuario
+}
 
 export async function solicitarCodigoVerificacao(email) {
   return requisicaoAutenticacao(
@@ -212,9 +247,15 @@ export async function entrarComGoogleAPI(tokenGoogle) {
   const resultado = await resposta.json().catch(() => null)
 
   if (!resposta.ok || resultado?.status === false) {
-    throw new Error(
+    const erro = new Error(
       resultado?.message || 'Erro ao entrar com Google.'
     )
+
+    if (resultado?.conta_desativada) {
+      erro.code = 'CONTA_DESATIVADA'
+    }
+
+    throw erro
   }
 
   if (resultado?.response?.cadastro_necessario) {
@@ -238,6 +279,34 @@ export async function entrarComGoogleAPI(tokenGoogle) {
     cadastroNecessario: false,
     usuario
   }
+}
+
+export async function reativarContaGoogleAPI(tokenGoogle) {
+  if (!tokenGoogle) {
+    throw new Error('Não foi possível validar sua conta Google. Tente novamente.')
+  }
+
+  const resultado = await requisicaoAutenticacao(
+    `${API_URL}/usuario/google/reativar`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        token: tokenGoogle
+      })
+    },
+    'Não foi possível reativar sua conta Google.'
+  )
+
+  const usuario = resultado?.response
+
+  if (!usuario?.id || !usuario?.jwt) {
+    throw new Error('O servidor não retornou os dados necessários para iniciar sua sessão.')
+  }
+
+  return usuario
 }
 
 export async function atualizarPerfilAPI(id, token, dados) {
