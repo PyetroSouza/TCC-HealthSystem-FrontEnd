@@ -9,8 +9,12 @@ import { z } from 'zod'
 import PainelAutenticacao from '../components/auth/PainelAutenticacao'
 import LogoMedTime from '../components/LogoMedTime'
 import { GoogleLogin } from '@react-oauth/google'
-import { entrarComGoogleAPI } from '../services/authService'
-import { entrarUsuarioAPI } from '../services/authService'
+import {
+  entrarComGoogleAPI,
+  entrarUsuarioAPI,
+  reativarContaAPI,
+  reativarContaGoogleAPI
+} from '../services/authService'
 import './Login.css'
 
 const loginSchema = z.object({
@@ -25,6 +29,8 @@ function Login({
   aoCadastrarGoogle
 }) {
   const [mostrarSenha, setMostrarSenha] = useState(false)
+  const [reativacaoPendente, setReativacaoPendente] = useState(null)
+  const [reativandoConta, setReativandoConta] = useState(false)
   const areaGoogleRef = useRef(null)
   const [larguraGoogle, setLarguraGoogle] = useState(320)
 
@@ -59,17 +65,29 @@ function Login({
     }
   })
 
-async function realizarLogin(dados) {
+  async function realizarLogin(dados) {
+    setReativacaoPendente(null)
+
     try {
       const usuario = await entrarUsuarioAPI(dados)
-
       aoEntrar(usuario)
     } catch (erro) {
+      if (erro.code === 'CONTA_DESATIVADA') {
+        setReativacaoPendente({
+          tipo: 'tradicional',
+          email: dados.email.trim().toLowerCase(),
+          senha: dados.senha
+        })
+        return
+      }
+
       toast.error(erro.message || 'Erro ao realizar login.')
     }
   }
 
   async function realizarLoginGoogle(respostaGoogle) {
+    setReativacaoPendente(null)
+
     try {
       if (!respostaGoogle.credential) {
         throw new Error('O Google não retornou uma credencial.')
@@ -91,9 +109,36 @@ async function realizarLogin(dados) {
 
       aoEntrar(resultado.usuario)
     } catch (erro) {
+      if (erro.code === 'CONTA_DESATIVADA') {
+        setReativacaoPendente({
+          tipo: 'google',
+          token: respostaGoogle.credential
+        })
+        return
+      }
+
       toast.error(
         erro.message || 'Erro ao entrar com Google.'
       )
+    }
+  }
+
+  async function confirmarReativacao() {
+    if (!reativacaoPendente || reativandoConta) return
+
+    setReativandoConta(true)
+
+    try {
+      const usuario = reativacaoPendente.tipo === 'google'
+        ? await reativarContaGoogleAPI(reativacaoPendente.token)
+        : await reativarContaAPI(reativacaoPendente)
+
+      setReativacaoPendente(null)
+      aoEntrar(usuario)
+    } catch (erro) {
+      toast.error(erro.message || 'Não foi possível reativar sua conta.')
+    } finally {
+      setReativandoConta(false)
     }
   }
 
@@ -222,6 +267,50 @@ async function realizarLogin(dados) {
               </motion.button>
             </form>
 
+            {reativacaoPendente && (
+              <motion.section
+                className="login-reativacao"
+                role="alert"
+                aria-live="polite"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="login-reativacao-icone" aria-hidden="true">
+                  <LockKeyhole size={20} />
+                </div>
+
+                <div className="login-reativacao-conteudo">
+                  <h3>Esta conta está desativada</h3>
+                  <p>
+                    {reativacaoPendente.tipo === 'google'
+                      ? 'A conta vinculada ao Google está desativada.'
+                      : `A conta ${reativacaoPendente.email} está desativada.`}
+                    {' '}Você pode reativá-la para voltar a acessar seus dados.
+                  </p>
+
+                  <div className="login-reativacao-acoes">
+                    <button
+                      type="button"
+                      className="login-reativacao-confirmar"
+                      onClick={confirmarReativacao}
+                      disabled={reativandoConta}
+                    >
+                      {reativandoConta ? 'Reativando...' : 'Reativar e entrar'}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="login-reativacao-cancelar"
+                      onClick={() => setReativacaoPendente(null)}
+                      disabled={reativandoConta}
+                    >
+                      Agora não
+                    </button>
+                  </div>
+                </div>
+              </motion.section>
+            )}
 
             <div className="login-google">
               <div className="login-divisor">
