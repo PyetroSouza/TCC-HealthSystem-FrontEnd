@@ -18,10 +18,10 @@
     justify-content: center;
     gap: 12px;
     margin-bottom: 24px;
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 16px;
-    box-shadow: 0 2px 12px rgba(24, 59, 79, 0.06);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
 }
 
 
@@ -155,21 +155,6 @@
     min-width: 0;
 }
 
-.conteudo-principal-direita {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-}
-
-.proximos-medicamentos-placeholder {
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-}
 
 .proximos-cabecalho {
     display: flex;
@@ -200,7 +185,6 @@
 .proximos-link:hover {
     text-decoration: underline;
 }
-
 
 
 .conteudo-principal-direita {
@@ -306,14 +290,6 @@
     color: #F9F9F9;
 }
 
-
-.localizacao {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
-
-.localizacao,
 .historico {
     color: #FFFFFF;
     border: none;
@@ -324,10 +300,6 @@
 .historico:not(:disabled) {
     opacity: 1;
     cursor: pointer;
-}
-
-
-.historico:not(:disabled) {
     transition: filter 0.2s ease, transform 0.2s ease;
 }
 
@@ -337,8 +309,6 @@
     outline-offset: 3px;
 }
 
-
-.localizacao span,
 .historico span {
     font-size: 16px;
     font-weight: 500;
@@ -395,14 +365,6 @@
 }
 
 
-.proximos-medicamentos-placeholder {
-    width: 880px;
-    min-height: 300px;
-    height: auto;
-    background: #F9F9F9;
-    border: 2px solid #98989842;
-}
-
 
 
 .header-proximos-medicamentos {
@@ -410,31 +372,7 @@
 }
 
 
-.botao-ver-todos {
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    opacity: 1;
-    color: #009951;
-    font: inherit;
-    font-size: 14px;
-}
-
-
-.botao-ver-todos:hover {
-    text-decoration: underline;
-}
-
-
-.botao-ver-todos:focus-visible {
-    outline: 3px solid var(--color-primary);
-    outline-offset: 3px;
-}
-
-
-
-.proximos-remedios,
-.menu-medicamentos {
+.proximos-remedios {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -454,16 +392,6 @@
     color: var(--color-text);
     font-size: 20px;
     font-weight: 600;
-}
-
-.menu-medicamentos {
-    padding-right: 27px;
-}
-
-
-.menu-medicamentos {
-    opacity: 0.65;
-    cursor: pointer;
 }
 
 
@@ -1002,7 +930,7 @@
         justify-content: center;
         min-height: 44px;
         padding: 8px 12px;
-        border: 1px solid #D8E8E0;
+        border: 1px solid var(--color-border);
         border-radius: 8px;
         font-size: 13px;
         text-align: center;
@@ -1091,33 +1019,29 @@
         flex-direction: column;
         gap: 12px;
     }
+}
 
 
-    .temperatura,
-    .frequencia-cardiaca,
-    .pressao-sanguinea {
-        width: 100%;
-        min-height: 110px;
-        padding: 20px;
-    }
+.temperatura,
+.frequencia-cardiaca,
+.pressao-sanguinea {
+    width: 100%;
+    min-height: 110px;
+    padding: 20px;
+}
 
 
-    .header-proximos-medicamentos {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-        padding: 20px 16px;
-    }
+.header-proximos-medicamentos {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 16px;
+}
 
 
-    .proximos-remedios {
-        padding-left: 0;
-    }
+.proximos-remedios {
+    padding-left: 0;
 
-
-    .menu-medicamentos {
-        padding-right: 0;
-    }
 
 
     .container-remedios {
@@ -1316,8 +1240,6 @@
     gap: 12px;
 }
 
-
-.localizacao,
 .historico {
     width: 100%;
     height: 52px;
@@ -1399,10 +1321,6 @@
     font-weight: 600;
 }
 
-
-.menu-medicamentos {
-    opacity: 1;
-}
 
 
 .container-remedios {
@@ -1514,41 +1432,6 @@
     outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
-
-
-.status-tomada,
-.status-atrasado,
-.status-programado {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    margin-top: 6px;
-    padding: 5px 8px;
-    border-radius: 6px;
-    background: #E6F4EA;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-
-.status-tomada {
-    background-color: #E7F5EC;
-    color: #166534;
-}
-
-
-.status-atrasado {
-    background-color: #FDECEB;
-    color: #B42318;
-}
-
-
-.status-programado {
-    background-color: #EAF3F9;
-    color: var(--color-primary);
-}
-
 
 .modal-exclusao-overlay {
     position: fixed;
@@ -1778,8 +1661,7 @@
     }
 
 
-    .proximos-remedios,
-    .menu-medicamentos {
+    .proximos-remedios {
         padding: 0;
     }
 

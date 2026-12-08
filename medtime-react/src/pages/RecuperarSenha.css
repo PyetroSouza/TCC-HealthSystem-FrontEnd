@@ -22,9 +22,6 @@
     text-decoration: underline;
 }
 
-.recuperar-voltar:hover {
-    text-decoration: underline;
-}
 
 .recuperar-voltar:focus-visible {
     outline: 3px solid var(--color-primary);

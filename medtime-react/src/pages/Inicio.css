@@ -44,23 +44,6 @@
 }
 
 
-.cabecalho-pacientes-inicio {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin: 24px 0 16px;
-}
-
-
-.cabecalho-pacientes-inicio h2 {
-    margin: 0;
-    color: var(--color-primary-dark);
-    font-size: 22px;
-    font-weight: 600;
-}
-
-
 .botao-ver-pacientes {
     display: inline-flex;
     align-items: center;

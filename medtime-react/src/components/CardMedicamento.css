@@ -157,7 +157,21 @@
 
 .medtime-card .status-programado {
     background-color: var(--color-surface-blue);
-    color: var(--color-primary-dark);
+    color: var(--color-primary-hover);
+}
+
+.medtime-card .status-tomada,
+.medtime-card .status-atrasado,
+.medtime-card .status-programado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 
@@ -199,7 +213,7 @@
         width: 100%;
         min-width: 0;
         padding-top: 12px;
-        
+
         border-top: 1px solid var(--color-border);
 
         align-items: flex-start;

@@ -168,7 +168,7 @@ function HistoricoMedicamentos({
                                 </div>
                                 <CheckCircle2
                                     size={24}
-                                    color="#007A40"
+                                    color="var(--color-success)"
                                     aria-label="Tomada registrada"
                                 />
                             </div>
