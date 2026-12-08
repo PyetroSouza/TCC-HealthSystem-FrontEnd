@@ -29,7 +29,7 @@
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    color: #8892B0 !important;
+    color: var(--color-primary) !important;
     padding: 0 !important;
     font-size: 16px;
     font-weight: 400;
@@ -136,7 +136,9 @@
     cursor: pointer;
 
 
-    background: linear-gradient(90deg, var(--color-brand) 5%, var(--color-accent) 95%)
+    background: linear-gradient(90deg,
+            var(--color-primary-dark) 0%,
+            var(--color-primary) 100%);
 }
 
 
@@ -290,7 +292,9 @@
     height: 66px;
     border-radius: 10px;
     opacity: 1;
-    background: linear-gradient(90deg, var(--color-brand) 5%, var(--color-accent) 95%)
+    background: linear-gradient(90deg,
+            var(--color-primary-dark) 0%,
+            var(--color-primary) 100%);
 }
 
 
@@ -382,7 +386,9 @@
     width: 278.98px;
     height: 141.16px;
     border-radius: 10px;
-    background: linear-gradient(90deg, var(--color-brand) 0%, var(--color-accent) 95%);
+    background: linear-gradient(90deg,
+            var(--color-primary-dark) 0%,
+            var(--color-primary) 100%);
     box-shadow: 0px 4px 4px 0px #00000025;
 
 
@@ -1490,7 +1496,7 @@
 
 .nome-quantidade p,
 .nome-telefone p {
-    color: #374151;
+    color: var(--color-text-secondary);
 }
 
 

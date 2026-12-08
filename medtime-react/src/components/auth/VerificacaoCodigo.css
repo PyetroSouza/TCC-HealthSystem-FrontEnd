@@ -1,4 +1,3 @@
-
 .verificacao-codigo {
     display: flex;
     flex-direction: column;
@@ -15,20 +14,20 @@
     width: 76px;
     height: 76px;
     border-radius: 50%;
-    background: #E8F3F9;
-    color: #1D6FA4;
+    background: var(--color-surface-blue);
+    color: var(--color-brand);
 }
 
 .verificacao-codigo h3 {
     margin: 0;
-    color: #1E2F4B;
+    color: var(--color-primary-dark);
     font-size: 24px;
 }
 
-.verificacao-codigo > p {
+.verificacao-codigo>p {
     max-width: 420px;
     margin: 0;
-    color: #4B5563;
+    color: var(--color-text-secondary);
     font-size: 14px;
     line-height: 1.7;
 }
@@ -50,10 +49,10 @@
     min-width: 0;
     height: 56px;
     padding: 0;
-    border: 1px solid #A8B5C4;
+    border: 1px solid var(--color-border);
     border-radius: 10px;
-    background: #FFFFFF;
-    color: #1E2F4B;
+    background: var(--color-surface);
+    color: var(--color-primary-dark);
     font: inherit;
     font-size: 22px;
     font-weight: 600;
@@ -62,16 +61,16 @@
 
 .verificacao-codigo-campos input:focus {
     outline: none;
-    border-color: #1D6FA4;
-    box-shadow: 0 0 0 3px rgba(29, 111, 164, 0.15);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 119, 215, 0.12);
 }
 
 .verificacao-codigo .verificacao-codigo-aviso {
     padding: 14px;
     width: 100%;
     border-radius: 10px;
-    background: #F0F8FC;
-    color: #245A78;
+    background: var(--color-surface-blue);
+    color: var(--color-primary-dark);
     font-size: 13px;
 }
 
@@ -96,17 +95,17 @@
 }
 
 .verificacao-codigo-voltar {
-    border: 1px solid #1D6FA4;
-    background: #FFFFFF;
-    color: #1D6FA4;
+    border: 1px solid var(--color-primary);
+    background: var(--color-surface);
+    color: var(--color-primary);
     cursor: pointer;
 }
 
 .verificacao-codigo-confirmar {
     flex: 1;
     border: none;
-    background: #007A40;
-    color: #FFFFFF;
+    background: var(--color-success);
+    color: var(--color-surface);
 }
 
 .verificacao-codigo-confirmar:disabled {
@@ -115,76 +114,83 @@
 }
 
 .verificacao-codigo-voltar:focus-visible {
-    outline: 3px solid #1D6FA4;
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
 
 
 .verificacao-codigo-senhas {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
 }
 
 .verificacao-codigo-senhas label {
-  font-size: 14px;
-  font-weight: 600;
-  color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
 }
 
 .verificacao-codigo-senhas input {
-  width: 100%;
-  min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  font: inherit;
-  box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
 }
 
 .verificacao-codigo-senhas input:focus-visible {
-  outline: 2px solid #009951;
-  outline-offset: 2px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
 .verificacao-codigo-senha-campo {
-  display: flex;
-  align-items: center;
-  position: relative;
+    display: flex;
+    align-items: center;
+    position: relative;
 }
 
 .verificacao-codigo-senha-campo input {
-  padding-right: 48px;
+    padding-right: 48px;
 }
 
 .verificacao-codigo-senha-campo button {
-  position: absolute;
-  right: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: #6b7280;
+    position: absolute;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--color-text-secondary);
 }
 
 .verificacao-codigo-reenviar {
-  margin-top: 14px;
-  border: none;
-  background: transparent;
-  color: #009951;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+    margin-top: 14px;
+    border: none;
+    background: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .verificacao-codigo-reenviar:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.verificacao-codigo-confirmar:focus-visible,
+.verificacao-codigo-reenviar:focus-visible,
+.verificacao-codigo-senha-campo button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
 

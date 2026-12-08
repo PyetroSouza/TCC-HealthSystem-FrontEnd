@@ -1,8 +1,8 @@
 const cores = [
-    { fundo: '#009951', texto: '#FFFFFF' },
-    { fundo: '#1D6FA4', texto: '#FFFFFF' },
-    { fundo: '#E07B54', texto: '#FFFFFF' },
-    { fundo: '#6D3EA1', texto: '#FFFFFF' }
+    { fundo: '#15183F', texto: '#FFFFFF' },
+    { fundo: '#005FAE', texto: '#FFFFFF' },
+    { fundo: '#0077D7', texto: '#FFFFFF' },
+    { fundo: '#1592D0', texto: '#15183F' }
 ]
 
 export function gerarCorAvatar(nome) {

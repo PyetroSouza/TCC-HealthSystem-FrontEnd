@@ -17,7 +17,7 @@
   background: transparent;
   border: none;
   border-radius: 8px;
-  color: #1D6FA4;
+  color: var(--color-primary);
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -26,7 +26,7 @@
 }
 
 .perfil-paciente-voltar:hover {
-  background-color: #EAF3F9;
+  background-color: var(--color-surface-blue);
 }
 
 .perfil-paciente-topo {
@@ -34,10 +34,10 @@
   align-items: center;
   gap: 18px;
   padding: 24px 28px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--shadow-card);
 }
 
 .perfil-paciente-avatar {
@@ -49,7 +49,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1C86BF, #4EA8D8);
+  background: linear-gradient(135deg,
+      var(--color-primary-dark),
+      var(--color-primary));
   color: #FFFFFF;
   font-size: 24px;
   font-weight: 700;
@@ -75,15 +77,15 @@
 
 .perfil-paciente-card {
   padding: 24px 28px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  border: 1px solid var(--color-border);
 }
 
 .perfil-paciente-card h2 {
   margin: 0 0 18px;
-  color: #071D48;
+  color: var(--color-primary-dark);
   font-size: 17px;
   font-weight: 700;
 }
@@ -104,7 +106,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  color: #1D6FA4;
+  color: var(--color-brand);
 }
 
 .perfil-paciente-dado svg {
@@ -115,12 +117,12 @@
 .perfil-paciente-dado span {
   display: block;
   font-size: 12px;
-  color: #64748B;
+  color: var(--color-brand);
   margin-bottom: 2px;
 }
 
 .perfil-paciente-dado strong {
-  color: #1E293B;
+  color: var(--color-text);
   font-size: 15px;
   font-weight: 600;
   word-break: break-word;
@@ -149,10 +151,10 @@
 
 .perfil-paciente-tags li {
   padding: 6px 12px;
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
+  background: var(--color-surface-blue);
+  border: 1px solid var(--color-border);
   border-radius: 999px;
-  color: #1E40AF;
+  color: var(--color-primary-dark);
   font-size: 13px;
   font-weight: 500;
 }
@@ -172,18 +174,18 @@
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
 }
 
 .perfil-paciente-contatos strong {
-  color: #1E293B;
+  color: var(--color-text);
   font-size: 14px;
 }
 
 .perfil-paciente-contatos span {
-  color: #475569;
+  color: var(--color-text-secondary);
   font-size: 14px;
 }
 
@@ -192,18 +194,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-color: #FECACA;
-  background: #FFFBFB;
+  border-color: #F0C7C4;
+  background: #FFF8F7;
 }
 
 .perfil-paciente-zona-vinculo h2 {
   margin-bottom: 6px;
-  color: #991B1B;
+  color: #B42318;
 }
 
 .perfil-paciente-zona-vinculo p {
   margin: 0;
-  color: #64748B;
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -215,9 +217,9 @@
   gap: 8px;
   flex-shrink: 0;
   padding: 11px 18px;
-  background: #DC2626;
-  color: #FFFFFF;
-  border: none;
+  background: var(--color-surface);
+  color: #B42318;
+  border: 1px solid #E5AAA5;
   border-radius: 10px;
   font-family: inherit;
   font-size: 14px;
@@ -227,7 +229,7 @@
 }
 
 .botao-desvincular-paciente:hover:not(:disabled) {
-  background: #B91C1C;
+  background: #FFF0EF;
 }
 
 .botao-desvincular-paciente:disabled {
@@ -250,20 +252,21 @@
   width: 100%;
   max-width: 440px;
   padding: 24px;
-  background: #FFFFFF;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
 }
 
 .modal-desvincular h2 {
   margin: 0 0 10px;
-  color: #071D48;
+  color: var(--color-primary-dark);
   font-size: 20px;
 }
 
 .modal-desvincular p {
   margin: 0 0 22px;
-  color: #475569;
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -285,18 +288,34 @@
 }
 
 .modal-desvincular-cancelar {
-  background: #F1F5F9;
-  border: 1px solid #CBD5E1;
-  color: #334155;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
 }
 
 .modal-desvincular-confirmar {
-  background: #DC2626;
+  background: var(--color-danger);
   border: none;
   color: #FFFFFF;
 }
 
+.modal-desvincular-confirmar:hover:not(:disabled) {
+  background: #B91C1C;
+}
+
+.perfil-paciente-voltar:focus-visible,
+.botao-desvincular-paciente:focus-visible,
+.modal-desvincular button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.modal-desvincular-confirmar:focus-visible {
+  outline-color: var(--color-danger);
+}
+
 @media (max-width: 768px) {
+
   .perfil-paciente-grid,
   .perfil-paciente-duplo {
     grid-template-columns: 1fr;

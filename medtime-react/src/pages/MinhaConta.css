@@ -1,4 +1,3 @@
-
 .minha-conta {
   width: 100%;
   max-width: 1000px;
@@ -15,21 +14,21 @@
   padding: 8px 0;
   border: none;
   background: transparent;
-  color: #64748b;
+  color: var(--color-primary);
   font: inherit;
   cursor: pointer;
 }
 
 .minha-conta-voltar:hover {
-  color: #1c86bf;
+  color: var(--color-primary-hover);
 }
 
 .minha-conta-card {
   overflow: hidden;
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 18px;
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  box-shadow: var(--shadow-card);
 }
 
 .minha-conta-capa {
@@ -37,7 +36,9 @@
   flex-direction: column;
   align-items: center;
   padding: 36px 24px;
-  background: linear-gradient(110deg, #1c86bf, #4ea8d8);
+  background: linear-gradient(110deg,
+      var(--color-primary-dark),
+      var(--color-primary));
   color: #fff;
   text-align: center;
 }
@@ -52,7 +53,7 @@
   overflow: hidden;
   border: 3px solid rgba(255, 255, 255, 0.75);
   border-radius: 50%;
-  background: #374151;
+  background: rgba(255, 255, 255, 0.16);
   font-size: 30px;
   font-weight: 600;
 }
@@ -79,7 +80,7 @@
 
 .minha-conta-conteudo h2 {
   margin: 0 0 24px;
-  color: #17394d;
+  color: var(--color-primary-dark);
   font-size: 20px;
 }
 
@@ -95,14 +96,14 @@
   gap: 14px;
   min-width: 0;
   padding: 18px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
 }
 
 .minha-conta-campo svg {
   flex-shrink: 0;
-  color: #1c86bf;
+  color: var(--color-brand);
 }
 
 .minha-conta-campo div {
@@ -113,13 +114,13 @@
 }
 
 .minha-conta-campo span {
-  color: #64748b;
+  color: var(--color-text-secondary);
   font-size: 12px;
 }
 
 .minha-conta-campo strong {
   overflow-wrap: anywhere;
-  color: #17394d;
+  color: var(--color-text);
   font-size: 14px;
   font-weight: 500;
 }
@@ -157,9 +158,9 @@
   justify-content: center;
   gap: 8px;
   padding: 10px 14px;
-  color: #b42318;
-  background: #fff;
-  border: 1px solid #f0c7c4;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border-color: var(--color-border);
   border-radius: 10px;
   font: inherit;
   font-size: 14px;
@@ -169,8 +170,8 @@
 }
 
 .minha-conta-sair:hover {
-  background: #fff5f4;
-  border-color: #d9a09b;
+  background: var(--color-surface-blue);
+  border-color: var(--color-border);
 }
 
 .minha-conta-sair:focus-visible {
@@ -212,25 +213,25 @@
 }
 
 .minha-conta-botao-primario {
-  color: #fff;
-  background: #1c86bf;
-  border-color: #1c86bf;
+  color: #FFFFFF;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .minha-conta-botao-primario:hover:not(:disabled) {
-  background: #176f9f;
-  border-color: #176f9f;
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 .minha-conta-botao-secundario {
-  color: #334155;
-  background: #fff;
-  border-color: #cbd5e1;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border-color: var(--color-border);
 }
 
 .minha-conta-botao-secundario:hover:not(:disabled) {
-  background: #f1f5f9;
-  border-color: #94a3b8;
+  background: var(--color-background);
+  border-color: var(--color-border);
 }
 
 .minha-conta-botao:disabled {
@@ -240,7 +241,7 @@
 
 .minha-conta-botao:focus-visible,
 .minha-conta-campo input:focus-visible {
-  outline: 3px solid rgba(28, 134, 191, 0.25);
+  outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -249,9 +250,9 @@
   min-width: 0;
   min-height: 42px;
   padding: 9px 11px;
-  color: #17394d;
-  background: #fff;
-  border: 1px solid #cbd5e1;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   font: inherit;
   font-size: 14px;
@@ -259,12 +260,12 @@
 }
 
 .minha-conta-campo input:focus-visible {
-  border-color: #1c86bf;
+  border-color: var(--color-primary);
 }
 
 .minha-conta-campo input:disabled {
-  color: #64748b;
-  background: #f1f5f9;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-alt);
   cursor: not-allowed;
 }
 
@@ -293,8 +294,8 @@
   gap: 24px;
   margin-top: 28px;
   padding: 22px 24px;
-  background: #fffafa;
-  border: 1px solid #f0c7c4;
+  background: #FFF8F7;
+  border: 1px solid #F0C7C4;
   border-radius: 14px;
 }
 
@@ -307,25 +308,25 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 14px;
-  color: #b42318;
+  color: var(--color-danger);
 }
 
 .minha-conta-zona-perigo-titulo h2 {
   margin: 0;
-  color: #991b1b;
+  color: var(--color-danger);
   font-size: 16px;
 }
 
 .minha-conta-zona-perigo-texto h3 {
   margin: 0 0 6px;
-  color: #17394d;
+  color: var(--color-text);
   font-size: 15px;
 }
 
 .minha-conta-zona-perigo-texto p {
   max-width: 620px;
   margin: 0;
-  color: #64748b;
+  color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -338,9 +339,9 @@
   flex-shrink: 0;
   min-height: 42px;
   padding: 10px 15px;
-  color: #b42318;
-  background: #fff;
-  border: 1px solid #e5aaa5;
+  color: #B42318;
+  background: var(--color-surface);
+  border: 1px solid #E5AAA5;
   border-radius: 10px;
   font: inherit;
   font-size: 14px;
@@ -350,8 +351,8 @@
 }
 
 .minha-conta-botao-desativar:hover:not(:disabled) {
-  background: #fff0ef;
-  border-color: #d58c85;
+  background: #FFF0EF;
+  border-color: #D58C85;
 }
 
 .minha-conta-botao-desativar:disabled {
@@ -360,8 +361,13 @@
 }
 
 .minha-conta-botao-desativar:focus-visible,
-.minha-conta-modal button:focus-visible {
-  outline: 3px solid rgba(180, 35, 24, 0.2);
+.minha-conta-modal-confirmar:focus-visible {
+  outline: 3px solid var(--color-danger);
+  outline-offset: 3px;
+}
+
+.minha-conta-modal-cancelar:focus-visible {
+  outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -380,8 +386,8 @@
   width: 100%;
   max-width: 440px;
   padding: 26px;
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   box-shadow: 0 22px 60px rgba(15, 23, 42, 0.24);
 }
@@ -393,20 +399,20 @@
   width: 46px;
   height: 46px;
   margin-bottom: 16px;
-  color: #b42318;
-  background: #fff0ef;
+  color: var(--color-danger);
+  background: #FFF0EF;
   border-radius: 12px;
 }
 
 .minha-conta-modal h2 {
   margin: 0 0 10px;
-  color: #17394d;
+  color: var(--color-primary-dark);
   font-size: 20px;
 }
 
 .minha-conta-modal p {
   margin: 0;
-  color: #475569;
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -414,8 +420,8 @@
 .minha-conta-modal .minha-conta-modal-aviso {
   margin-top: 12px;
   padding: 10px 12px;
-  color: #64748b;
-  background: #f8fafc;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-alt);
   border-radius: 8px;
   font-size: 13px;
 }
@@ -438,24 +444,24 @@
 }
 
 .minha-conta-modal-cancelar {
-  color: #334155;
-  background: #fff;
-  border: 1px solid #cbd5e1;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
 .minha-conta-modal-cancelar:hover:not(:disabled) {
-  background: #f1f5f9;
+  background: var(--color-background);
 }
 
 .minha-conta-modal-confirmar {
-  color: #fff;
-  background: #b42318;
-  border: 1px solid #b42318;
+  color: #FFFFFF;
+  background: var(--color-danger);
+  border: 1px solid var(--color-danger);
 }
 
 .minha-conta-modal-confirmar:hover:not(:disabled) {
-  background: #941b13;
-  border-color: #941b13;
+  background: #B91C1C;
+  border-color: #B91C1C;
 }
 
 .minha-conta-modal-acoes button:disabled {

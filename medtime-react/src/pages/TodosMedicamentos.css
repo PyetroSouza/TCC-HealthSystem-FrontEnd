@@ -37,7 +37,7 @@
 }
 
 .todos-cabecalho p {
-    color: var(--color-primary-dark);
+    color: var(--color-text-secondary);
     margin: 0;
 }
 

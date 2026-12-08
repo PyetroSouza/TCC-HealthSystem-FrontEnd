@@ -5,7 +5,9 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 25px;
-  background: linear-gradient(to right, #009951, #1C86BF, #4EA8D8);
+  background: linear-gradient(110deg,
+      var(--color-primary-dark) 0%,
+      var(--color-primary) 100%);
   border-radius: 15px;
 }
 
@@ -38,44 +40,6 @@
   color: #FFFFFF;
 }
 
-.botoes-idoso .botao-adicionar,
-.botoes-idoso .botao-cadastrar {
-  display: flex;
-  align-items: center;
-  width: 164px;
-  height: 38px;
-  gap: 10px;
-  padding-left: 10px;
-  color: #FFFFFF;
-  border: 1px solid #F9F9F9;
-  border-radius: 15px;
-  background-color: transparent;
-  cursor: pointer;
-}
-
-.botoes-idoso .botao-adicionar img,
-.botoes-idoso .botao-cadastrar img {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.botoes-idoso .botao-adicionar span,
-.botoes-idoso .botao-cadastrar span {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 300;
-}
-
-.botoes-idoso button:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-}
-
-.botao-adicionar:disabled,
-.botao-cadastrar:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 @media (max-width: 480px) {
   .card-boas-vindas {
     height: auto;

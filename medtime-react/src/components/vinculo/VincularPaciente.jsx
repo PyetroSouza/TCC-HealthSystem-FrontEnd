@@ -228,7 +228,7 @@ export default function VincularPaciente({ token, aoFechar }) {
                         value={codigo}
                         size={176}
                         bgColor="#FFFFFF"
-                        fgColor="#20344A"
+                        fgColor="#15183F"
                         level="M"
                       />
                     </div>

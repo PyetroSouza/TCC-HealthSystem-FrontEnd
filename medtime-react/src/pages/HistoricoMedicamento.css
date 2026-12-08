@@ -1,4 +1,3 @@
-
 .historico-pagina {
     width: 100%;
     max-width: 1440px;
@@ -14,7 +13,7 @@
     gap: 8px;
     border: none;
     background: transparent;
-    color: #1D6FA4;
+    color: var(--color-primary);
     font-weight: 600;
     cursor: pointer;
     padding: 12px 0;
@@ -24,27 +23,28 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    color: #1D6FA4;
+    color: var(--color-primary);
     margin: 12px 0 24px;
 }
 
 .historico-cabecalho h1 {
     font-size: 26px;
     margin: 0 0 6px;
+    color: var(--color-primary-dark);
 }
 
 .historico-cabecalho p {
     margin: 0;
-    color: #4B5563;
+    color: var(--color-text-secondary);
 }
 
 .historico-card {
-    background: #FFFFFF;
-    border: 1px solid #E5E7EB;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 14px;
     padding: 22px;
     margin-bottom: 16px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+    box-shadow: var(--shadow-card);
 }
 
 .historico-card-topo {
@@ -57,11 +57,11 @@
 .historico-card h2 {
     margin: 0 0 10px;
     font-size: 19px;
-    color: #1E2F4B;
+    color: var(--color-primary-dark);
 }
 
 .historico-card p {
-    color: #374151;
+    color: var(--color-text);
     font-size: 14px;
     margin: 5px 0;
 }
@@ -73,33 +73,50 @@
     margin-top: 18px;
 }
 
-.historico-datas > div {
+.historico-datas>div {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background: #F3F7FA;
+    background: var(--color-surface-blue);
     border-radius: 10px;
     padding: 14px;
 }
 
 .historico-datas span {
     font-size: 12px;
-    color: #4B5563;
+    color: var(--color-text-secondary);
 }
 
 .historico-datas strong {
     font-size: 14px;
-    color: #1E2F4B;
+    color: var(--color-primary-dark);
 }
 
 .historico-vazio {
     text-align: center;
     padding: 48px 20px;
-    color: #4B5563;
+    color: var(--color-text-secondary);
+}
+
+.historico-vazio h2 {
+    color: var(--color-primary-dark);
+}
+
+.historico-vazio svg {
+    color: var(--color-brand);
 }
 
 .historico-erro {
-    color: #B42318;
+    color: var(--color-danger);
+}
+
+.historico-pagina>p[role="alert"] {
+    color: var(--color-danger);
+}
+
+.historico-voltar:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
