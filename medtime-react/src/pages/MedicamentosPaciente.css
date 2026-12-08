@@ -10,7 +10,7 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 16px;
-    color: #1D6FA4;
+    color: var(--color-primary);
     background: transparent;
     border: none;
     font-size: 14px;
@@ -24,12 +24,12 @@
 .medicamentos-cabecalho h1 {
     margin: 0 0 8px;
     font-size: clamp(22px, 2vw, 28px);
-    color: #183B4F;
+    color: var(--color-primary-dark);
 }
 
 .medicamentos-cabecalho p {
     margin: 0;
-    color: #64748B;
+    color: var(--color-text-secondary);
     line-height: 1.5;
 }
 
@@ -48,9 +48,9 @@
     gap: 16px;
     min-width: 0;
     padding: 20px;
-    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
     border-radius: 16px;
-    background: #FFFFFF;
     box-shadow: 0 2px 12px rgba(24, 59, 79, 0.05);
     transition: box-shadow 0.2s ease;
     max-width: 100%;
@@ -75,12 +75,26 @@
     color: inherit;
 }
 
+.medicamento-visualizar:focus-visible,
+.medicamento-acoes button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.medicamentos-vazio svg {
+    color: var(--color-brand);
+}
+
+.medicamentos-vazio p {
+    color: var(--color-text-secondary);
+}
+
 .medicamento-imagem {
     width: 84px;
     height: 84px;
     flex-shrink: 0;
     border-radius: 12px;
-    background: #F5F8FA;
+    background: var(--color-surface-blue);
     overflow: hidden;
 }
 
@@ -101,13 +115,13 @@
 }
 
 .medicamento-resumo p {
-    color: #475569;
+    color: var(--color-text-secondary);
 }
 
 .medicamento-resumo span {
     display: inline-block;
     margin-top: 10px;
-    color: #16803c;
+    color: var(--color-primary);
     font-size: 14px;
 }
 
@@ -123,7 +137,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 16px;
     padding: 16px 0;
-    border-top: 1px solid #E2E8F0;
+    border-top: 1px solid var(--color-border);
     overflow-wrap: anywhere;
 }
 
@@ -131,14 +145,14 @@
     margin: 0;
     font-size: 13px;
     line-height: 1.5;
-    color: #475569;
+    color: var(--color-text-secondary);
 }
 
 .medicamento-detalhes strong {
     display: block;
     margin-bottom: 4px;
     font-size: 12px;
-    color: #64748B;
+    color: var(--color-text-secondary);
     font-weight: 500;
 }
 
@@ -161,11 +175,10 @@
     min-height: 44px;
     padding: 10px 12px;
 
-    border: 1px solid #BFDFF1;
     border-radius: 10px;
-
-    background-color: #EAF5FB;
-    color: #1D6FA4;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-blue);
+    color: var(--color-primary);
 
     font-family: inherit;
     font-size: 12.5px;
@@ -176,7 +189,7 @@
 }
 
 .medicamento-acoes button:hover:not(:disabled) {
-    background-color: #D3EAF7;
+    background-color: var(--color-surface-alt);
 }
 
 .medicamento-acoes .medicamento-excluir {

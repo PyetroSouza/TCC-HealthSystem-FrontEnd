@@ -17,7 +17,7 @@
     border: none;
     border-radius: 8px;
 
-    color: #1D6FA4;
+    color: var(--color-primary);
     font-family: 'Inter', sans-serif;
     font-size: 15px;
     font-weight: 600;
@@ -26,12 +26,12 @@
 }
 
 .botao-voltar-cadastro:hover {
-    background-color: #EAF3F9;
-    color: #155E89;
+    background-color: var(--color-surface-blue);
+    color: var(--color-primary-hover);
 }
 
 .botao-voltar-cadastro:focus-visible {
-    outline: 3px solid #1D6FA4;
+    outline: 3px solid var(--color-primary);
     outline-offset: 2px;
 }
 
@@ -42,8 +42,9 @@
     padding: 32px 40px;
     border-radius: 15px;
     box-sizing: border-box;
-    background: #F9F9F9;
-    box-shadow: 0px 4px 50px 0px #00000040;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
 }
 
 
@@ -53,13 +54,13 @@
 
 
 .header-formulario h1 {
-    color: #071D48;
+    color: var(--color-primary-dark);
     padding-bottom: 5px;
 }
 
 
 .header-formulario p {
-    color: #7B8492;
+    color: var(--color-text-secondary);
 }
 
 
@@ -112,27 +113,27 @@
 
 
 .area-upload:hover {
-    border-color: #3B82F6;
-    background-color: #F0F7FF;
+    border-color: var(--color-primary);
+    background: var(--color-surface-blue);
 }
 
 
 .area-upload p {
-    color: #8892B0;
+    color: var(--color-text-secondary);
     font-size: 14px;
     text-align: center;
 }
 
 
 .area-upload small {
-    color: #A0A8B5;
+    color: var(--color-text-secondary);
     font-size: 12px;
 }
 
 
 .icone-upload {
     font-size: 40px;
-    color: #8892B0;
+    color: var(--color-text-secondary);
 }
 
 
@@ -179,7 +180,7 @@
 
 .campo-formulario label {
     font-size: 14px;
-    color: #071D48;
+    color: var(--color-text);
     font-weight: 500;
 }
 
@@ -192,7 +193,7 @@
     border: 1px solid #B8C9DE;
     border-radius: 7px;
     background-color: #FFFFFF;
-    color: #071D48;
+    color: var(--color-text);
     font-family: 'Roboto', sans-serif;
     font-size: 14px;
     box-sizing: border-box;
@@ -202,7 +203,7 @@
 .campo-formulario input:focus,
 .campo-formulario select:focus,
 .campo-formulario textarea:focus {
-    outline: 2px solid #3B82F6;
+    outline: 2px solid var(--color-primary);
     outline-offset: 1px;
 }
 
@@ -264,7 +265,7 @@
 
 
 .botao-adicionar-medicamento {
-    background: linear-gradient(90deg, #1ABC9C 5%, #2CB977 95%);
+    background: var(--color-primary);
     color: white;
     border: none;
     border-radius: 8px;
@@ -279,15 +280,19 @@
     cursor: not-allowed;
 }
 
-
-.botao-adicionar-medicamento:focus-visible {
-    outline: 3px solid #1C86BF;
-    outline-offset: 3px;
+.botao-adicionar-medicamento:not(:disabled):hover {
+    background: var(--color-primary-hover);
 }
 
 
-.botao-adicionar:hover {
-    background-color: #249D72;
+.botao-adicionar-medicamento:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+
+.botao-adicionar-medicamento:not(:disabled):hover {
+    background: var(--color-primary-hover);
 }
 
 
@@ -305,19 +310,20 @@
 .aviso-edicao-programacao {
     margin: 12px 0;
     font-size: 0.875rem;
-    color: #666;
+    color: var(--color-text-secondary);
     line-height: 1.5;
 }
+
 .aviso-unidades {
-  padding: 12px;
-  margin-top: 8px;
-  background: #FFF7E6;
-  border: 1px solid #F5C76E;
-  border-left: 4px solid #D97706;
-  border-radius: 8px;
-  color: #92400E;
-  font-size: 13px;
-  line-height: 1.5;
+    padding: 12px;
+    margin-top: 8px;
+    background: #FFF7E6;
+    border: 1px solid #F5C76E;
+    border-left: 4px solid #D97706;
+    border-radius: 8px;
+    color: #92400E;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 .anexar-imagem {
@@ -333,17 +339,17 @@
     opacity: 0;
 }
 
-.anexar-imagem input:focus-visible + .area-upload {
+.anexar-imagem input:focus-visible+.area-upload {
     border-style: solid;
-    border-color: #1D6FA4;
-    background-color: #F0F7FF;
-    outline: 3px solid #1D6FA4;
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-alt);
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
 
 .cadastrar {
     display: flex;
-    align-items: flex-start; 
+    align-items: flex-start;
     gap: 32px;
 }
 

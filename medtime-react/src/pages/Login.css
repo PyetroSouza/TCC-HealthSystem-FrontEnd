@@ -70,9 +70,8 @@
 
     color: #FFFFFF;
     background: linear-gradient(155deg,
-            #155E89 0%,
-            #176B9A 45%,
-            #1C86BF 100%);
+            var(--color-primary-dark) 0%,
+            var(--color-primary) 100%);
 }
 
 
@@ -90,12 +89,8 @@
 
 
 .login-marca-destaque {
-    color: #C8FFEB;
+    color: var(--color-surface-blue);
 }
-
-
-
-
 
 .login-mensagem {
     display: flex;
@@ -287,7 +282,7 @@
 
 
 .login-input-container:focus-within {
-    border-color: #1D6FA4;
+    border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgba(29, 111, 164, 0.15);
 }
 
@@ -396,7 +391,7 @@
 
 
     background: transparent;
-    color: #1D6FA4;
+    color: var(--color-primary);
 
 
     border: none;
@@ -436,7 +431,7 @@
     padding: 12px 20px;
 
 
-    background: #007A40;
+    background: var(--color-primary);
     color: #FFFFFF;
 
 
@@ -457,9 +452,8 @@
 
 
 .login-botao-entrar:not(:disabled):hover {
-    background: #006B38;
+    background: var(--color-primary-hover);
 }
-
 
 .login-botao-entrar:disabled {
     opacity: 0.6;
@@ -507,7 +501,7 @@
 .login-mostrar-senha:focus-visible,
 .login-link:focus-visible,
 .login-botao-entrar:focus-visible {
-    outline: 3px solid #1D6FA4;
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
 
@@ -520,11 +514,11 @@
 
 
     background: transparent;
-    border: 1px solid #1D6FA4;
+    border: 1px solid var(--color-primary);
     border-radius: 10px;
 
 
-    color: #1D6FA4;
+    color: var(--color-primary);
     font: inherit;
     font-weight: 600;
 
@@ -540,7 +534,7 @@
 
 
 .login-botao-demo:focus-visible {
-    outline: 3px solid #1D6FA4;
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
 
@@ -655,7 +649,7 @@
         margin-bottom: 48px;
 
 
-        color: #1D6FA4;
+        color: var(--color-primary);
         font-size: 26px;
         font-weight: 700;
     }
@@ -831,12 +825,12 @@
 
 .login-reativacao-confirmar {
     color: #FFFFFF;
-    background: #007A40;
-    border: 1px solid #007A40;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
 }
 
 .login-reativacao-confirmar:not(:disabled):hover {
-    background: #006B38;
+    background: var(--color-primary-hover);
 }
 
 .login-reativacao-cancelar {
@@ -857,7 +851,7 @@
 
 .login-reativacao-confirmar:focus-visible,
 .login-reativacao-cancelar:focus-visible {
-    outline: 3px solid #1D6FA4;
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
 
