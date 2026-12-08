@@ -1,5 +1,6 @@
 
 import { API_URL } from '../config.js'
+import { fetchApi } from './sessao.js'
 
 export async function apiRequest(
   caminho,
@@ -20,7 +21,7 @@ export async function apiRequest(
   let resposta
 
   try {
-    resposta = await fetch(`${API_URL}${caminho}`, {
+    resposta = await fetchApi(`${API_URL}${caminho}`, {
       ...opcoes,
       headers: cabecalhos
     })

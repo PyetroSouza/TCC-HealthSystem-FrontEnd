@@ -1,10 +1,11 @@
 
 import { API_URL } from '../config.js'
+import { fetchApi } from './sessao.js'
 
 export async function buscarUnidadesMedida(token) {
   if (!token) throw new Error('Sessão não autenticada.')
 
-  const resposta = await fetch(`${API_URL}/unidade_medida`, {
+  const resposta = await fetchApi(`${API_URL}/unidade_medida`, {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -21,7 +22,7 @@ export async function buscarUnidadesMedida(token) {
 export async function buscarTiposDosagem(token) {
   if (!token) throw new Error('Sessão não autenticada.')
 
-  const resposta = await fetch(`${API_URL}/tipo_dosagem`, {
+  const resposta = await fetchApi(`${API_URL}/tipo_dosagem`, {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -36,33 +37,10 @@ export async function buscarTiposDosagem(token) {
 }
 
 
-export async function cadastrarMedicamentoAPI(dadosMedicamento) {
-  const resposta = await fetch(`${API_URL}/medicamento`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(dadosMedicamento)
-  })
-
-  const resultado = await resposta.json()
-
-  if (!resposta.ok || resultado.status === false) {
-    throw new Error(
-      resultado.field?.join(', ') ||
-      resultado.message ||
-      'Erro ao cadastrar medicamento'
-    )
-  }
-
-  return resultado
-}
-
-
 export async function buscarTiposIntervalo(token) {
   if (!token) throw new Error('Sessão não autenticada.')
 
-  const resposta = await fetch(`${API_URL}/tipo_intervalo`, {
+  const resposta = await fetchApi(`${API_URL}/tipo_intervalo`, {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -91,7 +69,7 @@ export async function cadastrarMedicamentoCompleto(
     throw new Error('Paciente inválido.')
   }
 
-  const resposta = await fetch(
+  const resposta = await fetchApi(
     `${API_URL}/cadastro_medicamento/${idPaciente}`,
     {
       method: 'POST',
@@ -130,7 +108,7 @@ export async function buscarAgendaMedicamentos(idUsuario, data, token) {
     fuso
   })
 
-  const resposta = await fetch(
+  const resposta = await fetchApi(
     `${API_URL}/agenda_medicamento/${idUsuario}?${parametros}`,
     {
       headers: {
@@ -149,78 +127,6 @@ export async function buscarAgendaMedicamentos(idUsuario, data, token) {
 
   return resultado?.response?.agenda ?? []
 }
-
-
-export async function buscarUsuarios() {
-  const resposta = await fetch(`${API_URL}/usuario`)
-
-  const resultado = await resposta.json()
-
-  if (!resposta.ok) {
-    throw new Error(resultado.message || 'Erro ao buscar usuários')
-  }
-
-  return resultado.response.usuario
-}
-
-export async function buscarReceitaMedica(idReceita) {
-  const resposta = await fetch(
-    `${API_URL}/receita_medica/${idReceita}`
-  )
-
-  const resultado = await resposta.json()
-
-  if (!resposta.ok) {
-    throw new Error(
-      resultado.message || 'Erro ao buscar receita médica'
-    )
-  }
-
-  return resultado.response.receita_medica[0] ?? null
-}
-export async function atualizarMedicamentoAPI(idMedicamento, dados) {
-  const resposta = await fetch(
-    `${API_URL}/medicamento/${idMedicamento}`,
-    {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(dados)
-    }
-  )
-
-  const resultado = await resposta.json()
-
-  if (!resposta.ok || resultado.status === false) {
-    throw new Error(
-      resultado.message || 'Erro ao atualizar medicamento'
-    )
-  }
-
-  return resultado
-}
-
-export async function atualizarReceitaMedicaAPI(idReceita, dados) {
-  const resposta = await fetch(`${API_URL}/receita_medica/${idReceita}`, {
-    method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(dados)
-  })
-
-  const resultado = await resposta.json()
-
-  if (!resposta.ok || resultado.status === false) {
-    throw new Error(
-      resultado.message || 'Erro ao atualizar a receita médica'
-    )
-  }
-
-  return resultado
-}
-
 
 
 export async function atualizarEstoqueAPI(
@@ -243,20 +149,6 @@ export async function atualizarEstoqueAPI(
 
 
 
-export async function buscarProgramacaoPorReceita(idReceitaMedica) {
-  const resposta = await fetch(
-    `${API_URL}/programacao_medicamento/${idReceitaMedica}`
-  )
-
-  const dados = await resposta.json()
-
-  if (!resposta.ok || !dados.status) {
-    throw new Error(dados.message || 'Erro ao buscar programação')
-  }
-
-  return dados.response?.programacao_medicamento ?? []
-}
-
 export async function editarMedicamentoCompleto(
   idReceitaMedica,
   idPaciente,
@@ -271,7 +163,7 @@ export async function editarMedicamentoCompleto(
     throw new Error('Receita ou paciente não identificado.')
   }
 
-  const resposta = await fetch(
+  const resposta = await fetchApi(
     `${API_URL}/editar_medicamento/${idReceitaMedica}/${idPaciente}`,
     {
       method: 'PATCH',
@@ -310,7 +202,7 @@ export async function confirmarIngestaoMedicamento(
     throw new Error('Dados da tomada incompletos.')
   }
 
-  const resposta = await fetch(
+  const resposta = await fetchApi(
     `${API_URL}/historico_medicamento/confirmar_ingestao/${idReceitaMedica}`,
     {
       method: 'PATCH',
@@ -356,7 +248,7 @@ export async function excluirMedicamentoCompleto(
     throw new Error('Receita ou paciente não identificado.')
   }
 
-  const resposta = await fetch(
+  const resposta = await fetchApi(
     `${API_URL}/excluir_medicamento/${idReceitaMedica}/${idUsuario}`,
     {
       method: 'DELETE',
@@ -392,7 +284,7 @@ export async function buscarHistoricoMedicamentos(idPaciente, token) {
     throw new Error('Paciente não identificado.')
   }
 
-  const resposta = await fetch(
+  const resposta = await fetchApi(
     `${API_URL}/historico_medicamento/usuario/${idPaciente}`,
     {
       headers: {
@@ -419,19 +311,6 @@ export async function buscarHistoricoMedicamentos(idPaciente, token) {
 
 
 
-export async function buscarTodasReceitasMedicas() {
-  const resposta = await fetch(`${API_URL}/receita_medica`)
-  const resultado = await resposta.json()
-
-  if (!resposta.ok || resultado.status === false) {
-    throw new Error(
-      resultado.message || 'Erro ao buscar medicamentos.'
-    )
-  }
-
-  return resultado.response?.receita_medica ?? []
-}
-
 export async function buscarReceitasDoPaciente(idPaciente, token) {
   if (!token) {
     throw new Error('Sessão não autenticada.')
@@ -442,7 +321,7 @@ export async function buscarReceitasDoPaciente(idPaciente, token) {
     throw new Error('Paciente inválido.')
   }
 
-  const resposta = await fetch(
+  const resposta = await fetchApi(
     `${API_URL}/receita_medica/usuario/${idPaciente}`,
     {
       headers: {
@@ -471,7 +350,7 @@ export async function desvincularPaciente(idPaciente, token) {
     throw new Error('Paciente inválido.')
   }
 
-  const resposta = await fetch(
+  const resposta = await fetchApi(
     `${API_URL}/vinculo_paciente/paciente/${idPaciente}`,
     {
       method: 'DELETE',

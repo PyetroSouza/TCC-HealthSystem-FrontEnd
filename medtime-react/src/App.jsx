@@ -9,6 +9,7 @@ import { useAutoRefresh } from './hooks/useAutoRefresh.js'
 import { useAppVersion } from './hooks/useAppVersion.js'
 import { buscarAgendaMedicamentos } from './services/api.js'
 import { buscarMeusPacientes } from './services/vinculoService.js'
+import { EVENTO_SESSAO_EXPIRADA } from './services/sessao.js'
 import { obterPerfilUsuario } from './utils/obterPerfilUsuario'
 
 const carregadoresTelas = {
@@ -319,6 +320,21 @@ function App() {
 
     setTelaAtual('login')
   }
+
+  useEffect(() => {
+    function aoSessaoExpirar() {
+      toast.warning('Sua sessão expirou. Entre novamente.', {
+        id: 'sessao-expirada'
+      })
+      encerrarSessao()
+    }
+
+    window.addEventListener(EVENTO_SESSAO_EXPIRADA, aoSessaoExpirar)
+
+    return () => {
+      window.removeEventListener(EVENTO_SESSAO_EXPIRADA, aoSessaoExpirar)
+    }
+  })
 
   if (telaExibida === 'login') {
     return (

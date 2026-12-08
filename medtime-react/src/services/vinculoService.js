@@ -1,5 +1,6 @@
 
 import { API_URL as BASE_URL } from '../config.js'
+import { fetchApi } from './sessao.js'
 
 async function requisicaoAutenticada(caminho, token, opcoes = {}) {
   if (!token) {
@@ -9,7 +10,7 @@ async function requisicaoAutenticada(caminho, token, opcoes = {}) {
   let resposta
 
   try {
-    resposta = await fetch(`${BASE_URL}${caminho}`, {
+    resposta = await fetchApi(`${BASE_URL}${caminho}`, {
       ...opcoes,
       headers: {
         'Content-Type': 'application/json',
@@ -35,7 +36,6 @@ async function requisicaoAutenticada(caminho, token, opcoes = {}) {
   return resultado
 }
 
-// Cuidador: gera um código temporário
 export async function gerarCodigoVinculo(token) {
   const resultado = await requisicaoAutenticada(
     '/codigo_vinculo/gerar',
@@ -46,7 +46,6 @@ export async function gerarCodigoVinculo(token) {
   return resultado.response
 }
 
-// Paciente: valida o código informado
 export async function validarCodigoVinculo(token, codigo) {
   const resultado = await requisicaoAutenticada(
     '/codigo_vinculo/validar',
@@ -60,7 +59,6 @@ export async function validarCodigoVinculo(token, codigo) {
   return resultado.response
 }
 
-// Cuidador: consulta seus pacientes
 export async function buscarMeusPacientes(token) {
   try {
     const resultado = await requisicaoAutenticada(
@@ -70,7 +68,6 @@ export async function buscarMeusPacientes(token) {
 
     return resultado.response?.vinculo_paciente ?? []
   } catch (erro) {
-    // O backend atual responde 404 quando não há vínculos.
     if (
       erro.status === 404 &&
       erro.message === 'Não foram encontrados dados para retorno'
@@ -82,7 +79,6 @@ export async function buscarMeusPacientes(token) {
   }
 }
 
-// Paciente: consulta o cuidador vinculado
 export async function buscarMeuCuidador(token) {
   try {
     const resultado = await requisicaoAutenticada(

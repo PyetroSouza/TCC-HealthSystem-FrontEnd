@@ -1,13 +1,12 @@
 
 import { API_URL } from '../config.js'
+import { fetchApi } from './sessao.js'
 
-// Padroniza respostas da API e evita erros pouco claros quando o servidor
-// demora, retorna texto inesperado ou a conexão falha.
 async function requisicaoAutenticacao(url, opcoes, mensagemPadrao) {
   let resposta
 
   try {
-    resposta = await fetch(url, opcoes)
+    resposta = await fetchApi(url, opcoes)
   } catch (erro) {
     if (erro?.name === 'AbortError') {
       throw new Error('A solicitação foi cancelada.', { cause: erro })
@@ -50,7 +49,7 @@ export async function cadastrarUsuarioAPI(dados) {
     let resposta
 
     try {
-        resposta = await fetch(`${API_URL}/usuario`, {
+        resposta = await fetchApi(`${API_URL}/usuario`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -100,7 +99,7 @@ export async function entrarUsuarioAPI(dados) {
     let resposta
   
     try {
-      resposta = await fetch(`${API_URL}/usuario/login`, {
+      resposta = await fetchApi(`${API_URL}/usuario/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -231,7 +230,7 @@ export async function redefinirSenhaAPI({
 }
 
 export async function entrarComGoogleAPI(tokenGoogle) {
-  const resposta = await fetch(
+  const resposta = await fetchApi(
     `${API_URL}/usuario/google/login`,
     {
       method: 'POST',
@@ -352,7 +351,7 @@ export async function cadastrarUsuarioGoogleAPI(dados) {
   let resposta
 
   try {
-    resposta = await fetch(
+    resposta = await fetchApi(
       `${API_URL}/usuario/google/cadastro`,
       {
         method: 'POST',

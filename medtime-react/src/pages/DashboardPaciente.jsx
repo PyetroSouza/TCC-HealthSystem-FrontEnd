@@ -236,15 +236,6 @@ function DashboardPaciente({
                                 </p>
                             </div>
                             <div className="botoes">
-                                <button
-                                    type="button"
-                                    className="localizacao"
-                                    disabled
-                                    title="Funcionalidade em desenvolvimento"
-                                >
-                                    <img src={import.meta.env.BASE_URL + 'assets/localizacao.svg'} alt="" />
-                                    <span>Localização</span>
-                                </button>
 
                                 <button
                                     type="button"
