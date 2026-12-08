@@ -136,7 +136,7 @@ function PerfilPaciente({
                     Voltar ao Dashboard
                 </button>
 
-                {/* Cabeçalho do perfil */}
+                
                 <header className="perfil-paciente-topo">
                     <div className="perfil-paciente-avatar">
                         {paciente.foto ? (
@@ -159,7 +159,7 @@ function PerfilPaciente({
                     </div>
                 </header>
 
-                {/* Dados pessoais */}
+                
                 <div className="perfil-paciente-card">
                     <h2>Dados pessoais</h2>
 
@@ -257,7 +257,7 @@ function PerfilPaciente({
                     </button>
                 </div>
 
-                {/* Modal de confirmação */}
+                
                 <AnimatePresence>
                     {confirmarDesvinculo && (
                         <motion.div

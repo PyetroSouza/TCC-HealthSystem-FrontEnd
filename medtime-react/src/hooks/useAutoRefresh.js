@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 
-/**
- * Executa uma consulta inicialmente e depois periodicamente.
- * Também atualiza ao voltar para a aba ou janela, sem sobrepor requisições.
- */
+
+
+
+
 export function useAutoRefresh(
   callback,
   {
@@ -15,7 +15,6 @@ export function useAutoRefresh(
 ) {
   const callbackRef = useRef(callback)
 
-  // Mantém a referência atualizada sem acessá-la durante a renderização.
   useEffect(() => {
     callbackRef.current = callback
   }, [callback])

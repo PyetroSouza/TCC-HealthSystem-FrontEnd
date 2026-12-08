@@ -186,32 +186,27 @@ function CadastroRemedio({
 
         if (!ativo) return
 
-        // 1. Encontrar a receita primeiro
         const receita = receitas.find(
           item =>
             Number(item.id_receita_medica) ===
             Number(medicamentoEmEdicao.id_receita_medica)
         )
 
-        // 2. Verificar se ela existe
         if (!receita) {
           throw new Error('Receita não encontrada.')
         }
 
-        // 3. Verificar se pertence ao paciente
         if (Number(receita.id_usuario) !== Number(idPaciente)) {
           throw new Error(
             'A receita não pertence ao paciente selecionado.'
           )
         }
 
-        // 4. Agora podemos acessar os dados da receita
         setNomeOriginal(receita.nome_medicamento ?? '')
         setImagemAtual(receita.imagem ?? null)
         setIdEstoqueAtual(receita.id_estoque ?? null)
         setDadosOriginais(receita)
 
-        // 5. Manter aqui o reset({...}) que já funciona
 
 
         reset({
@@ -328,11 +323,10 @@ function CadastroRemedio({
             descricao: dados.descricao?.trim() ?? ''
           },
           estoque: {
-            quantidade_em_estoque: Number(String(dados.quantidade).replace(',', '.')) // hoje está Number(dados.quantidade)
+            quantidade_em_estoque: Number(String(dados.quantidade).replace(',', '.')) 
           }
         }
 
-        // Atualiza o nome apenas quando ele foi alterado
 
         if (!dadosOriginais) {
           toast.error('Aguarde o carregamento da receita.')
@@ -350,19 +344,16 @@ function CadastroRemedio({
           return
         }
 
-        // Nome
         if (dados.nome.trim() !== nomeOriginal.trim()) {
           alteracoesMedicamento.nome = dados.nome.trim()
         }
 
-        // Concentração
         if (
           concentracao !== Number(dadosOriginais.concentracao)
         ) {
           alteracoesMedicamento.concentracao = concentracao
         }
 
-        // Unidade de concentração
         if (
           Number(dados.unidadeConcentracao) !==
           Number(dadosOriginais.id_unidade_medida_embalagem)
@@ -371,7 +362,6 @@ function CadastroRemedio({
             Number(dados.unidadeConcentracao)
         }
 
-        // Tipo de dosagem
         if (
           Number(dados.tipoDosagem) !==
           Number(dadosOriginais.id_tipo_dosagem)
@@ -380,7 +370,6 @@ function CadastroRemedio({
             Number(dados.tipoDosagem)
         }
 
-        // Imagem: enviar apenas se foi selecionada uma nova
         if (imagemMedicamento) {
           if (!medicamentoPreparado.imagem) {
             throw new Error('Falha ao enviar a nova imagem.')
@@ -390,7 +379,6 @@ function CadastroRemedio({
             medicamentoPreparado.imagem
         }
 
-        // Incluir o bloco somente se houver alterações
         if (Object.keys(alteracoesMedicamento).length > 0) {
           payload.medicamento = alteracoesMedicamento
         }
@@ -419,8 +407,6 @@ function CadastroRemedio({
             return
           }
 
-          // O datetime-local fornece YYYY-MM-DDTHH:mm.
-          // Formato local atualmente aceito pelo backend/MySQL.
           const dataHoraFormatada = new Date(horario).toISOString()
 
           payload.programacao_medicamento = {
@@ -521,7 +507,7 @@ return (
           />
 <div className="formulario-esquerdo">
 
-            {/* 1. Nome + Apresentação */}
+            
             <div className="linha-campos linha-nome-tipo">
               <div className="campo-formulario">
                 <label htmlFor="nome-medicamento">Nome do medicamento</label>
@@ -574,7 +560,7 @@ return (
               </div>
             </div>
 
-            {/* 2. Concentração + Unidade */}
+            
             <div className="linha-campos">
               <div className="campo-formulario">
                 <label htmlFor="concentracao">Concentração</label>
@@ -626,7 +612,7 @@ return (
               </div>
             </div>
 
-            {/* 3. Dose por tomada + Unidade da dose */}
+            
             <div className="linha-campos">
               <div className="campo-formulario">
                 <label htmlFor="dose">Dose por tomada</label>
@@ -687,7 +673,7 @@ return (
               </p>
             )}
 
-            {/* 4. Intervalo primeiro + Frequência ao lado */}
+            
             {(!modoEdicao || alterarProgramacao) && (
               <div className="linha-campos">
                 <div className="campo-formulario">
@@ -745,7 +731,7 @@ return (
               </div>
             )}
 
-            {/* 5. Horário inicial + Quantidade total lado a lado */}
+            
             <div className="linha-campos">
               {(!modoEdicao || alterarProgramacao) && (
                 <div className="campo-formulario">

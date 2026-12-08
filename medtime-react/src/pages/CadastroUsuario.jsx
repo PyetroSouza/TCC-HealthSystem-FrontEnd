@@ -118,7 +118,6 @@ function CadastroUsuario({
                 return
             }
 
-            // Fluxo convencional permanece igual
             const payload = montarPayloadUsuario(dados, perfil)
 
             await solicitarCodigoVerificacao(payload.email)
@@ -232,7 +231,7 @@ function CadastroUsuario({
                                 <>
                                     <h3>Dados pessoais</h3>
 
-                                    {/* Nome completo */}
+                                    
                                     <div className="cadastro-usuario-campo">
                                         <label htmlFor="nome-completo">
                                             Nome completo
@@ -263,7 +262,7 @@ function CadastroUsuario({
                                         )}
                                     </div>
 
-                                    {/* CPF */}
+                                    
                                     <div className="cadastro-usuario-campo">
                                         <label htmlFor="cpf-cadastro">
                                             CPF (opcional)
@@ -293,7 +292,7 @@ function CadastroUsuario({
                                         )}
                                     </div>
 
-                                    {/* Data de nascimento */}
+                                    
                                     <div className="cadastro-usuario-campo">
                                         <label htmlFor="nascimento-cadastro">
                                             Data de nascimento
@@ -352,7 +351,7 @@ function CadastroUsuario({
                                 <>
                                     <h3>Dados de acesso</h3>
 
-                                    {/* E-mail */}
+                                    
                                     <div className="cadastro-usuario-campo">
                                         <label htmlFor="email-cadastro">
                                             E-mail
@@ -383,7 +382,7 @@ function CadastroUsuario({
                                         )}
                                     </div>
 
-                                    {/* Telefone */}
+                                    
                                     <div className="cadastro-usuario-campo">
                                         <label htmlFor="telefone-cadastro">
                                             Número de telefone
@@ -457,7 +456,7 @@ function CadastroUsuario({
                                             </div>
 
 
-                                            {/* Confirmar senha */}
+                                            
 
                                             <div className="cadastro-usuario-campo">
                                                 <label htmlFor="confirmar-senha">

@@ -236,8 +236,6 @@ function EstoquePaciente({ agenda = [], idUsuario, token }) {
                                     Number(item.id_unidade_medida_embalagem)
                                 const doseValida = Number.isFinite(dose) && dose > 0
                                 const esgotado = quantidadeValida && quantidade === 0
-                                // A dose e o estoque só podem ser comparados diretamente
-                                // quando usam a mesma unidade. Conversões exigem dados do backend.
                                 const calculoPossivel = unidadesCompativeis && doseValida
                                 const consumoPorTomada = calculoPossivel ? dose : null
                                 const estoqueIndeterminado = quantidadeValida && !esgotado && !calculoPossivel

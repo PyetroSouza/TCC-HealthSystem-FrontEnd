@@ -1,4 +1,4 @@
-/* ---------- Botão (cabeçalho de Pacientes acompanhados) ---------- */
+
 .acoes-pacientes-inicio {
     display: flex;
     align-items: center;
@@ -46,7 +46,7 @@
     cursor: not-allowed;
 }
 
-/* ---------- Estado vazio ---------- */
+
 .vp-vazio {
     grid-column: 1 / -1;
     display: flex;
@@ -73,7 +73,7 @@
     font-weight: 400;
 }
 
-/* ---------- Modal ---------- */
+
 .vp-fundo {
     position: fixed;
     inset: 0;
@@ -148,7 +148,7 @@
     color: #6B7280;
 }
 
-/* Código em 6 caixas */
+
 .vp-codigo {
     display: flex;
     justify-content: center;
@@ -187,7 +187,7 @@
     font-weight: 600;
 }
 
-/* Botões */
+
 .vp-acoes {
     display: flex;
     gap: 12px;
@@ -231,7 +231,7 @@
     color: #FFFFFF;
 }
 
-/* Passos */
+
 .vp-passos {
     margin: 0;
     padding: 16px 16px 16px 36px;
@@ -257,7 +257,7 @@
     margin-top: 8px;
 }
 
-/* QR Code */
+
 .vp-qrcode-container {
     display: inline-flex;
     align-items: center;
@@ -281,7 +281,7 @@
     font-size: 13px;
 }
 
-/* Ajuste nas caixas dos 6 dígitos para harmonizar com o QR Code */
+
 .vp-digito {
     width: 44px;
     height: 52px;

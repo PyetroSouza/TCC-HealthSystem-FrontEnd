@@ -34,7 +34,6 @@ function Login({
   const areaGoogleRef = useRef(null)
   const [larguraGoogle, setLarguraGoogle] = useState(320)
 
-  // O botão do Google só aceita largura em px: mede o espaço disponível
   useEffect(() => {
     const elemento = areaGoogleRef.current
     if (!elemento) return

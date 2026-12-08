@@ -247,7 +247,7 @@
     outline-offset: 3px;
 }
 
-/* Opção exclusiva do paciente */
+
 
 .cadastro-usuario-checkbox {
     display: flex;
@@ -271,7 +271,7 @@
     outline-offset: 3px;
 }
 
-/* Indicador de progresso */
+
 
 
 .cadastro-usuario-progresso {
@@ -291,7 +291,7 @@
     padding-inline: 4px;
 }
 
-/* Linha que liga uma etapa à anterior */
+
 .cadastro-usuario-progresso-item:not(:first-child)::before {
     content: '';
     position: absolute;
@@ -381,7 +381,7 @@
 }
 
 
-/* Campos de senha com botão de visualização */
+
 
 .cadastro-usuario-input-senha {
     display: flex;
@@ -402,7 +402,7 @@
     box-shadow: 0 0 0 3px rgba(29, 111, 164, 0.15);
 }
 
-/* Sobrescreve o estilo geral dos inputs */
+
 
 .cadastro-usuario-campo .cadastro-usuario-input-senha input {
     flex: 1;
@@ -427,7 +427,7 @@
     box-shadow: none;
 }
 
-/* Erros de validação */
+
 
 .cadastro-usuario-input-senha:has(input[aria-invalid="true"]) {
     border-color: #B42318;
@@ -437,7 +437,7 @@
     box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
 }
 
-/* Botão do olhinho */
+
 
 .cadastro-usuario-mostrar-senha {
     display: flex;
@@ -467,7 +467,7 @@
 }
 
 
-/* Etapa 3 — Verificação de conta */
+
 
 .cadastro-usuario-verificacao {
     display: flex;

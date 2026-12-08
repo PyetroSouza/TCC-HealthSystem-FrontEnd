@@ -1,7 +1,6 @@
 
 import { z } from 'zod'
 
-// Valida números positivos com até duas casas decimais.
 const numeroPositivo = (campo, maximo = 999.99) =>
   z.string()
     .trim()
@@ -18,7 +17,6 @@ const numeroPositivo = (campo, maximo = 999.99) =>
       `${campo} deve ser maior que zero e no máximo ${maximo}`
     )
 
-// A quantidade em estoque pode ser zero.
 const quantidadeEstoque = z.string()
   .trim()
   .min(1, 'Informe a quantidade em estoque')
@@ -37,7 +35,6 @@ const quantidadeEstoque = z.string()
 const idObrigatorio = mensagem =>
   z.string().regex(/^[1-9]\d*$/, mensagem)
 
-// Campos comuns ao cadastro e à edição.
 const camposMedicamento = z.object({
   nome: z.string()
     .trim()
@@ -69,7 +66,6 @@ const camposMedicamento = z.object({
     .optional()
 })
 
-// Campos específicos da programação.
 const camposProgramacao = {
   frequencia: z.number({
     error: 'Informe a frequência'
@@ -103,7 +99,6 @@ const horarioEdicao = z.string()
   )
 
 function validarProgramacao(dados, contexto) {
-  // O backend utiliza 1 = horas e 2 = dias.
   if (
     dados.intervalo === '1' &&
     dados.frequencia > 24

@@ -25,7 +25,7 @@ header {
     align-items: center;
     justify-content: space-between;
     margin-bottom: 21px;
-    height: 67px;                                   /* veio do header */
+    height: 67px;                                   
     background: linear-gradient(to right, #1C86BF, #4EA8D8);
     border-radius: 15px;
     color: #FFFFFF;

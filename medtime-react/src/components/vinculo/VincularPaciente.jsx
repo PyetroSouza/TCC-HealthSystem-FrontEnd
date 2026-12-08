@@ -78,7 +78,6 @@ export default function VincularPaciente({ token, aoFechar }) {
     setAberto(false)
     gatilhoRef.current?.focus()
 
-    // Avisa a tela para recarregar a lista de pacientes
     if (geradoRef.current) {
       geradoRef.current = false
       aoFechar?.()
@@ -98,7 +97,6 @@ export default function VincularPaciente({ token, aoFechar }) {
     }
   }
 
-  // Contagem regressiva
   useEffect(() => {
     if (!aberto || !dados) return
 
@@ -107,7 +105,6 @@ export default function VincularPaciente({ token, aoFechar }) {
     return () => clearInterval(intervalo)
   }, [aberto, dados])
 
-  // Esc fecha, Tab fica preso no modal, trava a rolagem da página
   useEffect(() => {
     if (!aberto) return
 

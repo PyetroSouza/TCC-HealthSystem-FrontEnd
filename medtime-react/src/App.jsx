@@ -225,7 +225,6 @@ function App() {
     perfilAutenticado
   ])
 
-  // Uma nova sessão deve carregar os dados do novo usuário.
   useEffect(() => {
     dadosCarregadosRef.current = false
     requisicaoDadosRef.current += 1
@@ -247,7 +246,6 @@ function App() {
 
   useAppVersion(telaAtual)
 
-  // Antecipamos somente as próximas telas mais prováveis, em tempo ocioso.
   useEffect(() => {
     const conexao = navigator.connection
     if (conexao?.saveData || ['slow-2g', '2g'].includes(conexao?.effectiveType)) return

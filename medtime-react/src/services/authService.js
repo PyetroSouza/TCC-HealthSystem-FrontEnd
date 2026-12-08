@@ -76,7 +76,6 @@ export async function cadastrarUsuarioAPI(dados) {
         }
     }
 
-    // Algumas APIs retornam HTTP 200 com status: false.
     if (!resposta.ok || resultado?.status === false) {
         const mensagem =
             resultado?.message ||

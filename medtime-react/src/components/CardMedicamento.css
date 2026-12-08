@@ -1,6 +1,6 @@
-/* =========================================
-   CARD MEDICAMENTO - ESTRUTURA GERAL
-   ========================================= */
+
+
+
 
 .remedio.medtime-card {
     display: grid;
@@ -21,7 +21,7 @@
     background: #F9FAFB;
 }
 
-/* Cabeçalho expansível */
+
 
 .medtime-card .medtime-card-toggle {
     display: grid;
@@ -39,7 +39,7 @@
     cursor: pointer;
 }
 
-/* Ícone e identificação */
+
 
 .medtime-card .info-esquerda {
     display: flex;
@@ -80,7 +80,7 @@
     text-align: left;
 }
 
-/* Horário e situação */
+
 
 .medtime-card .tempo-remedio {
     display: flex;
@@ -112,7 +112,7 @@
     align-self: center;
 }
 
-/* Seta expansível */
+
 
 .medtime-card-seta {
     justify-self: end;
@@ -124,7 +124,7 @@
     transform: rotate(180deg);
 }
 
-/* Ações */
+
 
 .medtime-card .acoes-medicamento {
     display: flex;

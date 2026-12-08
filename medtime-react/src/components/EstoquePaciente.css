@@ -232,7 +232,7 @@
     margin-top: 1px;
 }
 
-/* Acrescente ao final de src/components/EstoquePaciente.css */
+
 .estoque-alerta-baixo,
 .estoque-alerta-indeterminado {
     display: flex;

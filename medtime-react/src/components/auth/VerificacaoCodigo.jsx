@@ -88,8 +88,6 @@ function VerificacaoCodigo({
             return
         }
 
-        // A API atual valida o código somente junto da nova senha.
-        // Avançar aqui NÃO significa que ele foi aprovado pelo servidor.
         setEtapaRecuperacao('senha')
     }
 
