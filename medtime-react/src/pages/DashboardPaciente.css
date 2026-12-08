@@ -1019,29 +1019,29 @@
         flex-direction: column;
         gap: 12px;
     }
-}
 
 
-.temperatura,
-.frequencia-cardiaca,
-.pressao-sanguinea {
-    width: 100%;
-    min-height: 110px;
-    padding: 20px;
-}
+
+    .temperatura,
+    .frequencia-cardiaca,
+    .pressao-sanguinea {
+        width: 100%;
+        min-height: 110px;
+        padding: 20px;
+    }
 
 
-.header-proximos-medicamentos {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 20px 16px;
-}
+    .header-proximos-medicamentos {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 16px;
+    }
 
 
-.proximos-remedios {
-    padding-left: 0;
-
+    .proximos-remedios {
+        padding-left: 0;
+    }
 
 
     .container-remedios {
